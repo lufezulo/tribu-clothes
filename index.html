@@ -61,6 +61,7 @@
   .icon-btn svg { width: 22px; height: 22px; }
   .cart-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--wine); color: var(--white); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
   .cart-count[hidden] { display: none; }
+  [hidden] { display: none !important; }
   .menu-btn { display: none; }
 
   /* Mobile menu */
@@ -247,13 +248,19 @@
   .fav-btn--inline { position: static; border: 1px solid var(--ink); border-radius: 0; width: 48px; height: 48px; flex: 0 0 48px; }
 
   /* Instagram */
-  .ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-  .ig-head p { margin: 8px 0 0; color: var(--muted); }
-  .ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .ig-head { display: flex; align-items: center; gap: 24px; margin-bottom: 32px; }
+  .ig-avatar { flex: 0 0 96px; width: 96px; height: 96px; border-radius: 50%; background: var(--peach); display: flex; align-items: center; justify-content: center; padding: 18px; }
+  .ig-avatar img { width: 100%; height: auto; }
+  .ig-head__text { flex: 1; min-width: 0; }
+  .ig-head h2 { font-size: clamp(24px, 2.6vw, 32px); }
+  .ig-head p { margin: 6px 0 0; color: var(--muted); }
+  .ig-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .social--solo { grid-template-columns: 1fr; }
   .ig-post { position: relative; display: block; aspect-ratio: 1; background: var(--card-bg); overflow: hidden; }
   .ig-post img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
   .ig-post:hover img { transform: scale(1.04); }
-  .ig-post__video { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; color: var(--white); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+  .ig-post__video { position: absolute; top: 50%; left: 50%; width: 64px; height: 64px; margin: -32px 0 0 -32px; color: var(--white); filter: drop-shadow(0 2px 6px rgba(0,0,0,.45)); }
+  .ig-post { aspect-ratio: 4 / 5; }
 
   /* Cuenta */
   .auth { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 56px 0 80px; align-items: start; }
@@ -276,7 +283,10 @@
   .account .auth__box { border: 0; background: var(--peach); }
   .account .auth__box--dark { background: var(--ink); color: var(--white); }
   @media (max-width: 900px) {
-    .ig-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .ig-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .ig-head { flex-wrap: wrap; gap: 16px; }
+    .ig-avatar { flex-basis: 72px; width: 72px; height: 72px; padding: 12px; }
+    .ig-post__video { width: 44px; height: 44px; margin: -22px 0 0 -22px; }
     .auth, .account { grid-template-columns: 1fr; padding-top: 32px; }
     .auth__box { padding: 24px; }
     .ig-head { flex-direction: column; align-items: flex-start; }
@@ -404,9 +414,9 @@ const CONFIG = {
   instagramUser: 'tribuclothescol',
   // Cuentas de clientes: pega aquí la configuración web de Firebase (ver instrucciones). Vacío = favoritos solo en este dispositivo.
   firebase: null,
-  productosCsv: '',
-  anunciosCsv: '',
-  categoriasCsv: '',
+  productosCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTZgPpUb-4zeLH1Hfc2VDFnUDCGsGS5eiUcjXLaBa_C4kn75iNu23KmMbkSJgsxyFidFn_njNiiD442/pub?gid=1841933116&single=true&output=csv',
+  anunciosCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTZgPpUb-4zeLH1Hfc2VDFnUDCGsGS5eiUcjXLaBa_C4kn75iNu23KmMbkSJgsxyFidFn_njNiiD442/pub?gid=919341831&single=true&output=csv',
+  categoriasCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTZgPpUb-4zeLH1Hfc2VDFnUDCGsGS5eiUcjXLaBa_C4kn75iNu23KmMbkSJgsxyFidFn_njNiiD442/pub?gid=1066674467&single=true&output=csv',
   announcements: [
     'Black Friday: promociones en toda la tienda y envío gratis.',
     'Tribu Clothes: tu estilo, tu poder.'
@@ -606,9 +616,11 @@ async function loadInstagram() {
 }
 function paintInstagram() {
   const box = $('#igFeed'); if (!box) return;
+  const promo = $('#igPromo'), row = $('#socialRow');
   if (!igPosts.length) { box.hidden = true; return; }
   box.hidden = false;
-  $('#igGrid').innerHTML = igPosts.map(x => `<a class="ig-post" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy">${x.video ? '<svg class="ig-post__video" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : ''}</a>`).join('');
+  if (promo) { promo.hidden = true; row.classList.add('social--solo'); }
+  $('#igGrid').innerHTML = igPosts.map(x => `<a class="ig-post" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy">${x.video ? '<svg class="ig-post__video" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12.5-7.5a1 1 0 0 0 0-1.72L8.5 3.64A1 1 0 0 0 7 4.5Z"/></svg><span class="visually-hidden">Video</span>' : ''}</a>`).join('');
 }
 
 /* ---- Piezas de interfaz ---- */
@@ -648,15 +660,16 @@ function pageHome() {
   <section class="block" id="igFeed" ${igPosts.length ? '' : 'hidden'}>
     <div class="wrap">
       <div class="ig-head">
-        <div><h2>@${esc(CONFIG.instagramUser)}</h2><p>Así se lleva Tribu. Mira los looks más recientes.</p></div>
-        <a class="btn btn--outline" href="${CONFIG.instagram}" target="_blank" rel="noopener">Seguir en Instagram</a>
+        <div class="ig-avatar"><img src="${img(CONFIG.logo)}" alt=""></div>
+        <div class="ig-head__text"><h2>@${esc(CONFIG.instagramUser)}</h2><p>Ropa para mujer · Envíos a toda Colombia · Pide por WhatsApp.</p></div>
+        <a class="btn btn--wine" href="${CONFIG.instagram}" target="_blank" rel="noopener">Seguir</a>
       </div>
       <div class="ig-grid" id="igGrid"></div>
     </div>
   </section>
   <section class="block">
-    <div class="wrap social">
-      <div class="social__box social__box--peach">
+    <div class="wrap social" id="socialRow">
+      <div class="social__box social__box--peach" id="igPromo">
         <h2>Síguenos en Instagram.</h2>
         <p>@${esc(CONFIG.instagramUser)} · Lanzamientos, looks y promos todas las semanas.</p>
         <a class="btn btn--wine" href="${CONFIG.instagram}" target="_blank" rel="noopener">Seguir</a>
