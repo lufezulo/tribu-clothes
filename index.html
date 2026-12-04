@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tribu Clothes · Tu estilo, tu poder</title>
+<meta name="description" content="Tribu Clothes: ropa para mujer en Colombia. Chaquetas, blusas, bodys, vestidos, faldas, pantalones y tejidos. Pide por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --wine: #7A1F33;
+    --peach: #F7DCCB;
+    --ink: #24161A;
+    --white: #FFFFFF;
+    --muted: #6B5A5E;
+    --line: rgba(36, 22, 26, 0.14);
+    --card-bg: #F4F1EF;
+    --error: #B3261E;
+    --page: 1200px;
+    --gutter: 40px;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; font-family: 'Jost', system-ui, sans-serif; font-size: 15px; line-height: 1.5; color: var(--ink); background: var(--white); }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; }
+  button, input, select { font: inherit; color: inherit; }
+  h1, h2, h3 { font-weight: 500; line-height: 1.1; margin: 0; letter-spacing: -0.01em; }
+  h1 { font-size: clamp(36px, 5vw, 52px); }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); }
+  .wrap { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  :focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+
+  /* Buttons */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 12px 24px; border: 1px solid transparent; border-radius: 0; cursor: pointer; text-decoration: none; font-weight: 500; font-size: 15px; transition: opacity .15s; }
+  .btn:hover { opacity: .88; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
+  .btn--wine { background: var(--wine); color: var(--white); }
+  .btn--peach { background: var(--peach); color: var(--wine); }
+  .btn--outline { background: transparent; border-color: var(--ink); color: var(--ink); }
+  .btn--block { width: 100%; }
+
+  /* Announcement */
+  .announce { background: var(--wine); color: var(--white); font-size: 13px; font-weight: 500; }
+  .announce .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 36px; gap: 8px; }
+  .announce__text { flex: 1; text-align: center; transition: opacity .3s; }
+  .announce__arrow { background: none; border: 0; color: var(--white); cursor: pointer; padding: 6px; font-size: 16px; line-height: 1; }
+
+  /* Header */
+  .header { position: sticky; top: 0; z-index: 20; background: var(--white); border-bottom: 1px solid var(--line); }
+  .header .wrap { display: flex; align-items: center; gap: 28px; min-height: 68px; }
+  .header__logo img { height: 40px; width: auto; }
+  .header__nav { display: flex; gap: 24px; }
+  .header__nav a { text-decoration: none; font-size: 15px; }
+  .header__nav a[aria-current="page"] { color: var(--wine); font-weight: 500; }
+  .header__icons { margin-left: auto; display: flex; gap: 8px; }
+  .icon-btn { position: relative; background: none; border: 0; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; }
+  .icon-btn svg { width: 22px; height: 22px; }
+  .cart-count { position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px; background: var(--wine); color: var(--white); font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center; }
+  .cart-count[hidden] { display: none; }
+  .menu-btn { display: none; }
+
+  /* Mobile menu */
+  .mobile-menu { display: none; }
+
+  /* Hero (home) */
+  .hero { padding-top: 24px; }
+  .hero__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .hero__box { background: var(--wine); color: var(--white); padding: 56px 48px; display: flex; flex-direction: column; justify-content: center; gap: 16px; min-height: 520px; }
+  .hero__box p { color: var(--peach); margin: 0; max-width: 34ch; }
+  .hero__box .btn { align-self: flex-start; }
+  .hero__img { background: var(--peach); min-height: 520px; }
+  .hero__img img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; }
+
+  /* Product sections */
+  .block { padding: 64px 0; }
+  .block--peach { background: var(--peach); }
+  .block__head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+  .link-arrow { font-size: 14px; text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 2px; white-space: nowrap; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px 16px; }
+  .card { text-decoration: none; display: block; }
+  .card__img { aspect-ratio: 3 / 4; background: var(--card-bg); overflow: hidden; }
+  .card__img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .card:hover .card__img img { transform: scale(1.03); }
+  .card__title { margin-top: 10px; font-size: 15px; }
+  .card__price { font-size: 15px; color: var(--ink); }
+
+  .card__img { position: relative; }
+  .badge { position: absolute; top: 10px; left: 10px; z-index: 1; background: var(--wine); color: var(--white); font-size: 12px; font-weight: 600; padding: 4px 8px; }
+  .badge--out { background: var(--ink); }
+  .product__price .badge { position: static; margin-left: 8px; vertical-align: middle; }
+  .price-now { color: var(--wine); font-weight: 500; }
+  .price-was { color: var(--muted); font-size: .9em; margin-left: 4px; }
+
+  /* Social bento */
+  .social { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .social__box { padding: 56px 48px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .social__box p { margin: 0; }
+  .social__box--peach { background: var(--peach); }
+  .social__box--peach h2 { color: var(--wine); }
+  .social__box--dark { background: var(--ink); color: var(--white); }
+  .social__box--dark p { color: var(--peach); }
+
+  /* Collection banner */
+  .banner { background: var(--peach); }
+  .banner .wrap { display: grid; grid-template-columns: 40% 1fr; align-items: center; gap: 24px; }
+  .banner h1 { color: var(--wine); }
+  .crumbs { margin-top: 12px; font-size: 14px; }
+  .crumbs a { text-decoration: underline; }
+  .banner__img { aspect-ratio: 16 / 9; overflow: hidden; }
+  .banner__img img { width: 100%; height: 100%; object-fit: cover; }
+
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; padding-top: 32px; }
+  .chip { display: inline-flex; align-items: center; min-height: 44px; padding: 10px 20px; border: 1px solid var(--ink); text-decoration: none; font-size: 15px; white-space: nowrap; background: var(--white); }
+  .chip[aria-current="page"] { background: var(--wine); border-color: var(--wine); color: var(--white); }
+
+  .toolbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 0 28px; font-size: 14px; }
+  .toolbar select { border: 1px solid var(--line); padding: 10px 12px; background: var(--white); border-radius: 0; }
+  .toolbar__count { color: var(--muted); }
+  .collection { padding-bottom: 80px; }
+  .grid--5 { grid-template-columns: repeat(5, 1fr); }
+
+  /* Product page */
+  .product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; padding: 32px 0 64px; }
+  .product__img { aspect-ratio: 3 / 4; background: var(--card-bg); }
+  .product__img img { width: 100%; height: 100%; object-fit: cover; }
+  .thumbs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+  .thumb { padding: 0; border: 1px solid transparent; background: var(--card-bg); aspect-ratio: 3 / 4; cursor: pointer; overflow: hidden; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .thumb[aria-current="true"] { border-color: var(--wine); }
+  .product__info { display: flex; flex-direction: column; gap: 20px; padding-top: 8px; }
+  .product__price { font-size: 18px; }
+  .product__info hr { border: 0; border-top: 1px solid var(--line); margin: 0; width: 100%; }
+  .sizes { display: flex; gap: 8px; flex-wrap: wrap; border: 0; padding: 0; margin: 0; }
+  .sizes legend { font-size: 14px; margin-bottom: 8px; padding: 0; }
+  .size input { position: absolute; opacity: 0; pointer-events: none; }
+  .size span { display: inline-flex; min-width: 52px; min-height: 44px; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid var(--line); cursor: pointer; }
+  .size input:checked + span { border-color: var(--wine); background: var(--wine); color: var(--white); }
+  .size input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+  .buy { display: flex; gap: 12px; }
+  .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); }
+  .qty button { width: 44px; height: 46px; background: none; border: 0; cursor: pointer; font-size: 18px; }
+  .qty span { min-width: 28px; text-align: center; }
+  .buy .btn { flex: 1; }
+  .product__desc { margin: 0; }
+  .product__note { font-size: 14px; color: var(--muted); margin: 0; }
+
+  /* Contact page */
+  .contact { padding: 64px 0 80px; }
+
+  /* Policies */
+  .policy { padding: 48px 0 80px; }
+  .policy__intro { font-size: 17px; max-width: 70ch; margin: 0 0 32px; }
+  .policy__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .policy__card { background: var(--peach); padding: 32px; }
+  .policy__card h2 { font-size: 22px; color: var(--wine); margin-bottom: 14px; }
+  .policy__card ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 8px; }
+  .policy__cta { margin-top: 16px; background: var(--ink); color: var(--white); padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .policy__cta p { margin: 0; font-size: 18px; }
+  .policy__updated { color: var(--muted); font-size: 13px; margin-top: 24px; }
+
+  /* Footer */
+  .footer { background: var(--wine); color: var(--white); padding: 64px 0 32px; }
+  .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; }
+  .footer h3 { font-size: 15px; font-weight: 600; margin-bottom: 16px; }
+  .footer h2 { font-size: 32px; margin-bottom: 12px; }
+  .footer p { color: var(--peach); margin: 0 0 20px; max-width: 30ch; }
+  .footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .footer a { text-decoration: none; }
+  .footer a:hover { text-decoration: underline; }
+  .footer__bottom { margin-top: 48px; padding-top: 24px; border-top: 1px solid rgba(247, 220, 203, .35); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--peach); }
+
+  /* Cart drawer */
+  .overlay { position: fixed; inset: 0; background: rgba(36, 22, 26, .45); z-index: 40; opacity: 0; pointer-events: none; transition: opacity .25s; }
+  .overlay.is-open { opacity: 1; pointer-events: auto; }
+  .drawer { position: fixed; top: 0; right: 0; bottom: 0; width: min(440px, 100%); background: var(--white); z-index: 50; transform: translateX(100%); transition: transform .3s ease; display: flex; flex-direction: column; }
+  .drawer.is-open { transform: translateX(0); }
+  .drawer__head { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid var(--line); }
+  .drawer__head h2 { font-size: 22px; }
+  .drawer__body { flex: 1; overflow-y: auto; padding: 8px 24px 24px; }
+  .line { display: grid; grid-template-columns: 80px 1fr; gap: 14px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .line__img { aspect-ratio: 3 / 4; background: var(--card-bg); }
+  .line__img img { width: 100%; height: 100%; object-fit: cover; }
+  .line__title { font-weight: 500; }
+  .line__meta { font-size: 13px; color: var(--muted); }
+  .line__row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .line .qty button { width: 36px; height: 36px; }
+  .line__remove { background: none; border: 0; font-size: 13px; text-decoration: underline; cursor: pointer; padding: 4px 0; color: var(--muted); }
+  .totals { display: flex; justify-content: space-between; font-size: 17px; font-weight: 500; padding: 20px 0 8px; }
+  .empty { text-align: center; padding: 48px 0; display: flex; flex-direction: column; gap: 16px; align-items: center; }
+
+  /* WhatsApp form */
+  .wa { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+  .wa__intro { margin: 0; font-size: 14px; }
+  .field { display: flex; flex-direction: column; gap: 4px; }
+  .field label { font-size: 13px; font-weight: 500; }
+  .field input, .field select { width: 100%; padding: 12px; border: 1px solid rgba(36, 22, 26, .25); border-radius: 0; background: var(--white); font-size: 15px; }
+  .field [aria-invalid="true"] { border-color: var(--error); }
+  .hint, .wa__error { margin: 0; font-size: 13px; color: var(--error); }
+
+  /* Toast */
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); background: var(--ink); color: var(--white); padding: 12px 20px; font-size: 14px; z-index: 60; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+  .toast.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (max-width: 1024px) {
+    .grid--5 { grid-template-columns: repeat(4, 1fr); }
+  }
+  @media (max-width: 749px) {
+    :root { --gutter: 16px; }
+    .header .wrap { gap: 8px; min-height: 60px; }
+    .header__nav { display: none; }
+    .menu-btn { display: inline-flex; }
+    .header__logo { position: absolute; left: 50%; transform: translateX(-50%); }
+    .header__logo img { height: 32px; }
+    .mobile-menu { display: block; position: fixed; inset: 0; background: var(--white); z-index: 45; padding: 24px 16px; transform: translateX(-100%); transition: transform .3s; }
+    .mobile-menu.is-open { transform: translateX(0); }
+    .mobile-menu ul { list-style: none; padding: 0; margin: 32px 0 0; display: flex; flex-direction: column; gap: 18px; font-size: 20px; }
+    .mobile-menu a { text-decoration: none; }
+    .hero__grid, .social, .product, .banner .wrap { grid-template-columns: 1fr; }
+    .hero__box { min-height: 0; padding: 40px 24px; }
+    .hero__img { min-height: 0; aspect-ratio: 4 / 5; }
+    .social__box { padding: 40px 24px; }
+    .grid, .grid--5 { grid-template-columns: repeat(2, 1fr); gap: 28px 8px; }
+    .block { padding: 48px 0; }
+    .banner .wrap { padding-top: 32px; padding-bottom: 24px; }
+    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding-left: var(--gutter); padding-right: var(--gutter); }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip { min-height: 40px; padding: 8px 16px; }
+    .product { gap: 24px; padding-top: 0; }
+    .product__img { margin: 0 calc(var(--gutter) * -1); }
+    .thumbs { grid-template-columns: repeat(5, 1fr); }
+    .footer__grid { grid-template-columns: 1fr; gap: 36px; }
+    .policy__grid { grid-template-columns: 1fr; }
+    .policy__card { padding: 24px; }
+    .footer__bottom { flex-direction: column; gap: 12px; }
+  }
+
+  /* Favoritos */
+  .card-wrap { position: relative; }
+  .fav-btn { position: absolute; top: 8px; right: 8px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 50%; background: var(--white); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--ink); }
+  .fav-btn svg { width: 20px; height: 20px; }
+  .fav-btn[aria-pressed="true"] { color: var(--wine); }
+  .fav-btn[aria-pressed="true"] svg { fill: var(--wine); }
+  .fav-btn--inline { position: static; border: 1px solid var(--ink); border-radius: 0; width: 48px; height: 48px; flex: 0 0 48px; }
+
+  /* Instagram */
+  .ig-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  .ig-head p { margin: 8px 0 0; color: var(--muted); }
+  .ig-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; }
+  .ig-post { position: relative; display: block; aspect-ratio: 1; background: var(--card-bg); overflow: hidden; }
+  .ig-post img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .ig-post:hover img { transform: scale(1.04); }
+  .ig-post__video { position: absolute; top: 8px; right: 8px; width: 22px; height: 22px; color: var(--white); filter: drop-shadow(0 1px 2px rgba(0,0,0,.5)); }
+
+  /* Cuenta */
+  .auth { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; padding: 56px 0 80px; align-items: start; }
+  .auth h2 { margin-bottom: 20px; }
+  .auth__box { border: 1px solid var(--ink); padding: 40px; display: flex; flex-direction: column; gap: 20px; }
+  .auth__box--peach { background: var(--peach); border-color: var(--peach); }
+  .auth__box p { margin: 0; }
+  .auth__box .btn { align-self: flex-start; }
+  .req { color: var(--error); }
+  .pw { position: relative; }
+  .pw input { padding-right: 52px; }
+  .pw button { position: absolute; right: 2px; top: 2px; bottom: 2px; width: 46px; border: 0; background: none; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+  .pw button svg { width: 20px; height: 20px; }
+  .check { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .check input { width: 20px; height: 20px; accent-color: var(--wine); }
+  .form-msg { font-size: 14px; color: var(--error); min-height: 0; }
+  .form-msg--ok { color: var(--ink); }
+  .text-link { background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; color: var(--wine); align-self: flex-start; }
+  .account { padding: 56px 0 80px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .account .auth__box { border: 0; background: var(--peach); }
+  .account .auth__box--dark { background: var(--ink); color: var(--white); }
+  @media (max-width: 900px) {
+    .ig-grid { grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .auth, .account { grid-template-columns: 1fr; padding-top: 32px; }
+    .auth__box { padding: 24px; }
+    .ig-head { flex-direction: column; align-items: flex-start; }
+  }
+  /* WhatsApp flotante */
+  .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.22); transition: transform .15s; }
+  .wa-float:hover { transform: scale(1.06); }
+  .wa-float svg { width: 32px; height: 32px; }
+  @media (max-width: 900px) { #accountLink { display: none; } .wa-float { right: 16px; bottom: 16px; width: 56px; height: 56px; } }
+</style>
+</head>
+<body>
+
+<div class="announce" role="region" aria-label="Anuncios">
+  <div class="wrap">
+    <button class="announce__arrow" type="button" data-announce="-1" aria-label="Anuncio anterior">‹</button>
+    <p class="announce__text" id="announceText" aria-live="polite"></p>
+    <button class="announce__arrow" type="button" data-announce="1" aria-label="Anuncio siguiente">›</button>
+  </div>
+</div>
+
+<header class="header">
+  <div class="wrap">
+    <button class="icon-btn menu-btn" type="button" id="menuOpen" aria-label="Abrir menú" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    <a class="header__logo" href="#/" aria-label="Tribu Clothes, inicio"><img id="logo" alt="Tribu Clothes"></a>
+    <nav class="header__nav" aria-label="Principal">
+      <a href="#/" data-nav="inicio">Inicio</a>
+      <a href="#/catalogo" data-nav="catalogo">Catálogo</a>
+      <a href="#/contacto" data-nav="contacto">Contacto</a>
+    </nav>
+    <div class="header__icons">
+      <a class="icon-btn" href="#/cuenta" id="accountLink" aria-label="Mi cuenta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></a>
+      <a class="icon-btn" href="#/favoritos" id="favLink" aria-label="Mis favoritos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg><span class="cart-count" id="favCount" hidden>0</span></a>
+      <button class="icon-btn" type="button" id="cartOpen" aria-label="Abrir carrito">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 7h12l-1 13H7L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>
+        <span class="cart-count" id="cartCount" hidden>0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <button class="icon-btn" type="button" id="menuClose" aria-label="Cerrar menú">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+  </button>
+  <ul id="mobileLinks"></ul>
+</div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <h2>Únete a la tribu.</h2>
+        <p>Síguenos para ver lanzamientos y ofertas antes que nadie.</p>
+        <a class="btn btn--peach" id="footerIg" target="_blank" rel="noopener">Seguir en Instagram</a>
+      </div>
+      <div>
+        <h3>Categorías</h3>
+        <ul id="footerCats"></ul>
+      </div>
+      <div>
+        <h3>Ayuda</h3>
+        <ul>
+          <li><a href="#/contacto">Contacto</a></li>
+          <li><a id="footerWa" target="_blank" rel="noopener">Escríbenos por WhatsApp</a></li>
+          <li><a href="#/cambios-y-devoluciones">Cambios y devoluciones</a></li>
+          <li><a href="#/politica-de-privacidad">Política de privacidad</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Tribu</h3>
+        <ul>
+          <li><a href="#/">Inicio</a></li>
+          <li><a href="#/catalogo">Catálogo</a></li>
+          <li><a href="#/contacto">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="year"></span> Tribu Clothes. Envíos a toda Colombia.</span>
+      <a id="footerIg2" target="_blank" rel="noopener" aria-label="Instagram de Tribu Clothes">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<a class="wa-float" id="waFloat" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3ZM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8Zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.4-1.7A11.8 11.8 0 0 0 23.8 12c0-3.2-1.2-6.1-3.4-8.4Z"/></svg>
+</a>
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Carrito" aria-hidden="true">
+  <div class="drawer__head">
+    <h2>Carrito</h2>
+    <button class="icon-btn" type="button" id="cartClose" aria-label="Cerrar carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="drawer__body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+/* =========================================================
+   CONFIGURACIÓN DE LA TIENDA — edita aquí
+   ========================================================= */
+const CONFIG = {
+  whatsapp: '573118012730',             // con código de país, sin + ni espacios
+  instagram: 'https://www.instagram.com/tribuclothescol',
+  // Carpeta de las fotos. Cuando subas la web a tu hosting, copia las fotos
+  // en una carpeta "img" junto a este archivo y cambia esto por: 'img/'
+  imgBase: 'https://cdn.shopify.com/s/files/1/0776/6897/4762/files/',
+  logo: 'logo-vino.svg',
+  heroImg: 'hf_20261127_181032_0214e850-9366-4c5e-8b0a-e85fbdf6aa03.png',
+  bannerImg: 'hf_20261127_183747_cebea4ce-dd56-4f02-913f-07db6b5ab7ef.png',
+  // Panel de la dueña (Google Sheets). Pega aquí los links CSV de "Publicar en la web".
+  // Si están vacíos, la tienda usa los productos escritos más abajo en este archivo.
+  // Feed de Instagram: pega aquí el link JSON de tu feed de Behold.so (ver instrucciones).
+  instagramFeed: '',
+  instagramUser: 'tribuclothescol',
+  // Cuentas de clientes: pega aquí la configuración web de Firebase (ver instrucciones). Vacío = favoritos solo en este dispositivo.
+  firebase: null,
+  productosCsv: '',
+  anunciosCsv: '',
+  categoriasCsv: '',
+  announcements: [
+    'Black Friday: promociones en toda la tienda y envío gratis.',
+    'Tribu Clothes: tu estilo, tu poder.'
+  ]
+};
+
+let CATEGORIES = [
+  { id: 'chaquetas', name: 'Chaquetas y abrigos', title: 'Chaquetas, abrigos y chalecos' },
+  { id: 'blusas', name: 'Blusas y bodys', title: 'Blusas, bodys y corsets' },
+  { id: 'vestidos', name: 'Vestidos y faldas', title: 'Vestidos, faldas y medias' },
+  { id: 'pantalones', name: 'Pantalones', title: 'Pantalones, blazers y conjuntos' },
+  { id: 'tejidos', name: 'Busos y tejidos', title: 'Busos y tejidos' },
+  { id: 'jeans', name: 'Jeans y enterizos', title: 'Jeans, conjuntos y enterizos' }
+];
+
+// Productos. "nuevo": orden en "Lo nuevo" (1 = más reciente). "temporada": aparece en Temporada navideña.
+// "tallas": deja [] si no aplica. Para agregar un producto, copia una línea y cambia los datos.
+let PRODUCTS = [
+  { id: 'chamarra-ameli', name: 'Chamarra Amelí', price: 150000, cat: 'chaquetas', sizes: ['Única'], img: 'img/chamarra-ameli-1.jpg', imgs: ['img/chamarra-ameli-1.jpg', 'img/chamarra-ameli-2.jpg', 'img/chamarra-ameli-3.jpg', 'img/chamarra-ameli-4.jpg', 'img/chamarra-ameli-5.jpg'], desc: 'Chaqueta bomber, talla única.', nuevo: 20, temporada: true },
+  { id: 'parka-corta-pano', name: 'Parka corta Paño', price: 120000, cat: 'chaquetas', sizes: [], img: 'img/parka-corta-pano-1.jpg', imgs: ['img/parka-corta-pano-1.jpg', 'img/parka-corta-pano-2.jpg', 'img/parka-corta-pano-3.jpg', 'img/parka-corta-pano-4.jpg'], desc: 'Parka elaborada en paño, con forro.', nuevo: 19, temporada: true },
+  { id: 'parka-corta-denim', name: 'Parka corta denim', price: 160000, cat: 'chaquetas', sizes: [], img: 'hf_20261127_181603_99008ae7-01bf-4625-8f6f-bfc1a383b654.png', desc: 'Chaqueta en denim con capota.', nuevo: 18 },
+  { id: 'blusa-mina', name: 'Blusa Mina', price: 70000, cat: 'blusas', sizes: [], img: 'hf_20261127_181639_03455fc0-a6e8-4ad6-818b-3d416e6cd1be.png', desc: 'Blusa en material crepe.', nuevo: 17 },
+  { id: 'body-basico', name: 'Body Básico', price: 65000, cat: 'blusas', sizes: ['Única'], img: 'hf_20261127_181657_cdf21d60-0ca6-494c-ac99-c702faaf02de.png', desc: 'Body básico en lycra, talla única.', nuevo: 16 },
+  { id: 'body-estampado', name: 'Body estampado', price: 70000, cat: 'blusas', sizes: [], img: 'hf_20261127_181716_672a7fad-ef96-4ee5-916c-3cfc484158f8.png', desc: 'Body en mayatex, con doble tela.', nuevo: 15, temporada: true },
+  { id: 'vestido-2-en-1', name: 'Vestido 2 en 1', price: 90000, cat: 'vestidos', sizes: [], img: 'hf_20261127_181734_eef0f4d3-3b82-4c17-84a8-cbbdb49f603d.png', desc: 'Vestido en mayatex.', nuevo: 14, temporada: true },
+  { id: 'falda-short-tablas', name: 'Falda Short Tablas', price: 75000, cat: 'vestidos', sizes: [], img: 'hf_20261127_181814_45faf393-8129-4769-833c-097e6a0e3611.png', desc: 'Falda short.', nuevo: 13 },
+  { id: 'falda-capas', name: 'Falda Capas', price: 70000, cat: 'vestidos', sizes: [], img: 'hf_20261127_181836_2e893aa2-9fc7-42ac-b6e7-6bd6f44b6f95.png', desc: 'Falda short en blonda.', nuevo: 12, temporada: true },
+  { id: 'pantalon-bombay', name: 'Pantalón Bombay', price: 110000, cat: 'pantalones', sizes: [], img: 'hf_20261127_181857_5f8ee072-cd6d-4d26-9078-8530d507fd60.png', desc: 'Pantalón elaborado en poliéster.', nuevo: 11 },
+  { id: 'pantalon-martina', name: 'Pantalón Martina', price: 95000, cat: 'pantalones', sizes: [], img: 'hf_20261127_181917_c0381690-91c6-40c4-b8f5-4f6615295e53.png', desc: 'Pantalón.', nuevo: 10 },
+  { id: 'pantalon-recto-cinturon', name: 'Pantalón Recto Cinturón', price: 95000, cat: 'pantalones', sizes: [], img: 'hf_20261127_181936_129258bf-4332-4869-b0f8-17328838b7d3.png', desc: 'Pantalón recto con cinturón.', nuevo: 9 },
+  { id: 'pantalon-vena', name: 'Pantalón Vena', price: 95000, cat: 'pantalones', sizes: [], img: 'hf_20261127_182012_2ef4bea1-fb09-49fa-ba47-f74015048f5d.png', desc: 'Pantalón.', nuevo: 8 },
+  { id: 'pantalon-dalia', name: 'Pantalón Dalia', price: 87000, cat: 'pantalones', sizes: [], img: 'hf_20261127_182416_350e5944-f3e6-4cbc-8d32-65af92fb2d64.png', desc: 'Oferta: 2 por $135.000.', nuevo: 7 },
+  { id: 'pantalon-herraje', name: 'Pantalón Herraje', price: 85000, cat: 'pantalones', sizes: [], img: 'hf_20261127_182501_c4689874-168f-4cfb-a66d-30fa73b24735.png', desc: 'Oferta: 2 por $140.000.', nuevo: 6 },
+  { id: 'pantalon-estileto', name: 'Pantalón Estileto', price: 55000, cat: 'pantalones', sizes: ['6', '8', '10', '12'], img: 'hf_20261127_182143_fd3a90c3-ae12-4ef2-a3d4-6ec699294e51.png', desc: 'Tallas 6, 8, 10 y 12. Disponible en varios tonos.', nuevo: 5 },
+  { id: 'basico-cuello-v', name: 'Básico cuello V', price: 64000, cat: 'tejidos', sizes: ['Única'], img: 'hf_20261127_182208_e7bc9463-20dd-4617-bd41-0727427c0367.png', desc: 'Tejido en hilo acrílico, talla única.', nuevo: 4, temporada: true },
+  { id: 'tejido-corazon', name: 'Tejido Corazón', price: 95000, cat: 'tejidos', sizes: ['Única'], img: 'hf_20261127_181032_0214e850-9366-4c5e-8b0a-e85fbdf6aa03.png', desc: 'Tejido en hilo acrílico, talla única.', nuevo: 3, temporada: true },
+  { id: 'conjunto-capa-jean', name: 'Conjunto Capa Jean', price: 170000, cat: 'jeans', sizes: [], img: 'hf_20261127_182232_9542bf32-8a05-493e-a668-9158e1e273e5.png', desc: 'Conjunto de capa y jean bota recta.', nuevo: 2, temporada: true },
+  { id: 'overol-ositos', name: 'Overol ositos', price: 155000, cat: 'jeans', sizes: ['6', '8', '10', '12'], img: 'hf_20261127_182257_a0018696-5330-41dd-a908-4aa771b07761.png', desc: 'Overol oversize. Tallas 6, 8, 10 y 12.', nuevo: 1 }
+];
+
+const DEPARTAMENTOS = ['Amazonas','Antioquia','Arauca','Atlántico','Bogotá D.C.','Bolívar','Boyacá','Caldas','Caquetá','Casanare','Cauca','Cesar','Chocó','Córdoba','Cundinamarca','Guainía','Guaviare','Huila','La Guajira','Magdalena','Meta','Nariño','Norte de Santander','Putumayo','Quindío','Risaralda','San Andrés y Providencia','Santander','Sucre','Tolima','Valle del Cauca','Vaupés','Vichada'];
+const CIUDADES = ['Bogotá','Medellín','Cali','Barranquilla','Cartagena','Cúcuta','Bucaramanga','Pereira','Santa Marta','Ibagué','Manizales','Villavicencio','Pasto','Montería','Neiva','Armenia','Valledupar','Popayán','Sincelejo','Tunja','Riohacha','Florencia','Yopal','Quibdó','Soacha','Bello','Envigado','Itagüí','Sabaneta','Rionegro','Soledad','Palmira','Buenaventura','Tuluá','Dosquebradas','Floridablanca','Girón','Piedecuesta','Chía','Zipaquirá','Facatativá','Fusagasugá','Mosquera','Funza','Madrid','Cajicá','Girardot','Duitama','Sogamoso','Apartadó','Barrancabermeja','Ipiales','Tumaco','Cartago','Jamundí','Yumbo','Malambo','Arauca','Leticia','San Andrés','Mocoa','San José del Guaviare','Inírida','Mitú','Puerto Carreño'];
+
+/* =========================================================
+   Lógica de la tienda
+   ========================================================= */
+const $ = (s, el = document) => el.querySelector(s);
+const img = f => (/^(https?:)?\/\//.test(f) || f.includes('/')) ? f : CONFIG.imgBase + f;
+const gallery = p => (p.imgs && p.imgs.length ? p.imgs : [p.img]);
+const money = n => '$' + Math.round(n).toLocaleString('es-CO');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const byId = id => PRODUCTS.find(p => p.id === id);
+const priceOf = p => (p.offer && p.offer < p.price) ? p.offer : p.price;
+const soldOut = p => p.stock === 0;
+const priceHtml = p => (p.offer && p.offer < p.price)
+  ? `<span class="price-now">${money(p.offer)}</span> <s class="price-was">${money(p.price)}</s>`
+  : money(p.price);
+const badgeHtml = p => soldOut(p) ? '<span class="badge badge--out">Agotado</span>'
+  : (p.offer && p.offer < p.price) ? `<span class="badge">-${Math.round((1 - p.offer / p.price) * 100)}%</span>` : '';
+const waLink = text => 'https://wa.me/' + CONFIG.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
+
+/* ---- Carrito (se guarda en el navegador) ---- */
+let cart = [];
+try { cart = JSON.parse(localStorage.getItem('tribu_cart') || '[]'); } catch (e) { cart = []; }
+cart = cart.filter(l => byId(l.id));
+const saveCart = () => { try { localStorage.setItem('tribu_cart', JSON.stringify(cart)); } catch (e) {} updateCount(); };
+const cartTotal = () => cart.reduce((s, l) => s + priceOf(byId(l.id)) * l.qty, 0);
+function updateCount() {
+  const n = cart.reduce((s, l) => s + l.qty, 0);
+  const el = $('#cartCount');
+  el.textContent = n; el.hidden = n === 0;
+  $('#cartOpen').setAttribute('aria-label', 'Abrir carrito, ' + n + (n === 1 ? ' producto' : ' productos'));
+}
+function addToCart(id, size, qty) {
+  const line = cart.find(l => l.id === id && l.size === size);
+  const p = byId(id);
+  const max = typeof p.stock === 'number' ? p.stock : 99;
+  const inCart = cart.filter(l => l.id === id).reduce((s, l) => s + l.qty, 0);
+  qty = Math.min(qty, max - inCart);
+  if (qty <= 0) { toast('No hay más unidades disponibles de este producto.'); return; }
+  if (line) line.qty += qty; else cart.push({ id, size, qty });
+  saveCart();
+}
+
+/* ---- Favoritos ---- */
+const HEART = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>';
+let favs = [];
+try { favs = JSON.parse(localStorage.getItem('tribu_favs') || '[]'); } catch (e) { favs = []; }
+const isFav = id => favs.includes(id);
+function saveFavs() {
+  try { localStorage.setItem('tribu_favs', JSON.stringify(favs)); } catch (e) {}
+  const n = favs.filter(id => byId(id)).length, el = $('#favCount');
+  el.textContent = n; el.hidden = n === 0;
+  $('#favLink').setAttribute('aria-label', 'Mis favoritos, ' + n);
+}
+const favLabel = (p, on) => (on ? 'Quitar de favoritos: ' : 'Guardar en favoritos: ') + p.name;
+const favBtn = (p, inline) => `<button type="button" class="fav-btn ${inline ? 'fav-btn--inline' : ''}" data-fav="${p.id}" aria-pressed="${isFav(p.id)}" aria-label="${esc(favLabel(p, isFav(p.id)))}">${HEART}</button>`;
+function toggleFav(id) {
+  const p = byId(id); if (!p) return;
+  const on = !isFav(id);
+  favs = on ? [...favs, id] : favs.filter(x => x !== id);
+  saveFavs(); syncFavs();
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(b => { b.setAttribute('aria-pressed', on); b.setAttribute('aria-label', favLabel(p, on)); });
+  toast(on ? 'Guardado en tus favoritos.' : 'Quitado de tus favoritos.');
+  if (on && !authUser && CONFIG.firebase && !sessionStorage.getItem('tribu_fav_hint')) {
+    sessionStorage.setItem('tribu_fav_hint', '1');
+    setTimeout(() => toast('Inicia sesión para ver tus favoritos en cualquier dispositivo.'), 2900);
+  }
+  if (location.hash.startsWith('#/favoritos') && !on) render();
+}
+
+/* ---- Cuentas (Firebase, opcional) ---- */
+let authUser = null, fbAuth = null, fbDb = null;
+const loadScript = src => new Promise((ok, ko) => { const t = document.createElement('script'); t.src = src; t.onload = ok; t.onerror = ko; document.head.appendChild(t); });
+async function initAuth() {
+  if (!CONFIG.firebase) return;
+  const v = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  try {
+    await loadScript(v + 'firebase-app-compat.js');
+    await Promise.all([loadScript(v + 'firebase-auth-compat.js'), loadScript(v + 'firebase-firestore-compat.js')]);
+  } catch (e) { console.warn('No se pudo cargar Firebase', e); return; }
+  firebase.initializeApp(CONFIG.firebase);
+  fbAuth = firebase.auth(); fbAuth.languageCode = 'es';
+  fbDb = firebase.firestore();
+  fbAuth.onAuthStateChanged(async u => {
+    authUser = u;
+    if (u) {
+      try {
+        const doc = await fbDb.collection('usuarios').doc(u.uid).get();
+        const remote = doc.exists ? (doc.data().favoritos || []) : [];
+        favs = [...new Set([...remote, ...favs])];
+        saveFavs(); await syncFavs();
+      } catch (e) { console.warn(e); }
+    }
+    $('#accountLink').setAttribute('aria-label', u ? 'Mi cuenta, sesión iniciada' : 'Mi cuenta');
+    if (/^#\/(cuenta|favoritos)/.test(location.hash)) render();
+  });
+}
+async function syncFavs() {
+  if (!authUser || !fbDb) return;
+  try { await fbDb.collection('usuarios').doc(authUser.uid).set({ email: authUser.email, favoritos: favs, actualizado: firebase.firestore.FieldValue.serverTimestamp() }, { merge: true }); }
+  catch (e) { console.warn(e); }
+}
+const AUTH_ERRORS = {
+  'auth/invalid-credential': 'El correo o la contraseña no coinciden.',
+  'auth/wrong-password': 'El correo o la contraseña no coinciden.',
+  'auth/user-not-found': 'No hay una cuenta con este correo. Regístrate.',
+  'auth/email-already-in-use': 'Ya existe una cuenta con este correo. Accede con tu contraseña.',
+  'auth/weak-password': 'La contraseña debe tener al menos 6 caracteres.',
+  'auth/invalid-email': 'Escribe un correo válido, por ejemplo nombre@correo.com.',
+  'auth/too-many-requests': 'Demasiados intentos. Espera unos minutos y vuelve a intentarlo.',
+  'auth/network-request-failed': 'Revisa tu conexión a internet y vuelve a intentarlo.'
+};
+const authError = e => AUTH_ERRORS[e.code] || 'No pudimos completar la acción. Inténtalo de nuevo.';
+function setMsg(form, text, ok) { const m = form.querySelector('.form-msg'); m.textContent = text; m.classList.toggle('form-msg--ok', !!ok); }
+async function handleAuth(form) {
+  const kind = form.dataset.auth;
+  const email = form.email.value.trim();
+  const pass = form.password ? form.password.value : '';
+  if (!email || (form.password && !pass)) { setMsg(form, 'Completa los campos obligatorios.'); return; }
+  const btn = form.querySelector('[type="submit"]'); btn.disabled = true;
+  try {
+    if (kind === 'login') {
+      const P = firebase.auth.Auth.Persistence;
+      await fbAuth.setPersistence(form.remember.checked ? P.LOCAL : P.SESSION);
+      await fbAuth.signInWithEmailAndPassword(email, pass);
+      toast('Hola de nuevo.');
+    } else {
+      await fbAuth.createUserWithEmailAndPassword(email, pass);
+      toast('Tu cuenta está lista.');
+    }
+  } catch (e) { setMsg(form, authError(e)); }
+  btn.disabled = false;
+}
+async function resetPassword() {
+  const form = $('#loginForm'); const email = form.email.value.trim();
+  if (!email) { setMsg(form, 'Escribe tu correo arriba y vuelve a tocar "¿Olvidaste la contraseña?".'); form.email.focus(); return; }
+  try { await fbAuth.sendPasswordResetEmail(email); setMsg(form, 'Te enviamos un enlace a ' + email + ' para crear una nueva contraseña.', true); }
+  catch (e) { setMsg(form, authError(e)); }
+}
+
+/* ---- Instagram ---- */
+let igPosts = [];
+async function loadInstagram() {
+  if (!CONFIG.instagramFeed) return;
+  try {
+    const data = await (await fetch(CONFIG.instagramFeed)).json();
+    const list = Array.isArray(data) ? data : (data.posts || []);
+    igPosts = list.map(x => ({
+      url: x.permalink,
+      img: (x.sizes && x.sizes.medium && x.sizes.medium.mediaUrl) || x.thumbnailUrl || x.mediaUrl,
+      video: x.mediaType === 'VIDEO',
+      alt: (x.prunedCaption || x.caption || 'Publicación de Tribu Clothes en Instagram').slice(0, 120)
+    })).filter(x => x.img && x.url).slice(0, 6);
+    paintInstagram();
+  } catch (e) { console.warn('Instagram', e); }
+}
+function paintInstagram() {
+  const box = $('#igFeed'); if (!box) return;
+  if (!igPosts.length) { box.hidden = true; return; }
+  box.hidden = false;
+  $('#igGrid').innerHTML = igPosts.map(x => `<a class="ig-post" href="${esc(x.url)}" target="_blank" rel="noopener"><img src="${esc(x.img)}" alt="${esc(x.alt)}" loading="lazy">${x.video ? '<svg class="ig-post__video" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>' : ''}</a>`).join('');
+}
+
+/* ---- Piezas de interfaz ---- */
+const card = p => `
+  <div class="card-wrap">${favBtn(p)}
+  <a class="card" href="#/producto/${p.id}">
+    <div class="card__img">${badgeHtml(p)}<img src="${img(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
+    <div class="card__title">${esc(p.name)}</div>
+    <div class="card__price">${priceHtml(p)}</div>
+  </a></div>`;
+
+const productBlock = (title, list, link, linkText, peach) => `
+  <section class="block ${peach ? 'block--peach' : ''}">
+    <div class="wrap">
+      <div class="block__head"><h2>${title}</h2>${link ? `<a class="link-arrow" href="${link}">${linkText}</a>` : ''}</div>
+      <div class="grid">${list.map(card).join('')}</div>
+    </div>
+  </section>`;
+
+/* ---- Páginas ---- */
+function pageHome() {
+  const nuevos = [...PRODUCTS].sort((a, b) => a.nuevo - b.nuevo).slice(0, 8);
+  const temporada = PRODUCTS.filter(p => p.temporada).slice(0, 8);
+  return `
+  <section class="hero">
+    <div class="wrap hero__grid">
+      <div class="hero__box">
+        <h1>La temporada navideña llegó.</h1>
+        <p>Looks nuevos para brillar en cada celebración de diciembre.</p>
+        <a class="btn btn--peach" href="#/catalogo/temporada">Comprar ahora</a>
+      </div>
+      <div class="hero__img"><img src="${img(CONFIG.heroImg)}" alt="Modelo con el Tejido Corazón vinotinto y jean"></div>
+    </div>
+  </section>
+  ${productBlock('Lo nuevo', nuevos, '#/catalogo/nuevo', 'Ver todo')}
+  ${productBlock('Temporada navideña', temporada, '#/catalogo/temporada', 'Ver colección', true)}
+  <section class="block" id="igFeed" ${igPosts.length ? '' : 'hidden'}>
+    <div class="wrap">
+      <div class="ig-head">
+        <div><h2>@${esc(CONFIG.instagramUser)}</h2><p>Así se lleva Tribu. Mira los looks más recientes.</p></div>
+        <a class="btn btn--outline" href="${CONFIG.instagram}" target="_blank" rel="noopener">Seguir en Instagram</a>
+      </div>
+      <div class="ig-grid" id="igGrid"></div>
+    </div>
+  </section>
+  <section class="block">
+    <div class="wrap social">
+      <div class="social__box social__box--peach">
+        <h2>Síguenos en Instagram.</h2>
+        <p>@${esc(CONFIG.instagramUser)} · Lanzamientos, looks y promos todas las semanas.</p>
+        <a class="btn btn--wine" href="${CONFIG.instagram}" target="_blank" rel="noopener">Seguir</a>
+      </div>
+      <div class="social__box social__box--dark">
+        <h2>¿Tienes dudas? Escríbenos.</h2>
+        <p>Te asesoramos con tallas, colores y pedidos por WhatsApp.</p>
+        <a class="btn btn--peach" href="${waLink('Hola Tribu, tengo una pregunta.')}" target="_blank" rel="noopener">Escribir</a>
+      </div>
+    </div>
+  </section>`;
+}
+
+function pageCatalog(catId, sort) {
+  let title = 'Productos', list = [...PRODUCTS];
+  if (catId === 'nuevo') { title = 'Lo nuevo'; list.sort((a, b) => a.nuevo - b.nuevo); }
+  else if (catId === 'temporada') { title = 'Temporada navideña'; list = list.filter(p => p.temporada); }
+  else if (catId) {
+    const c = CATEGORIES.find(c => c.id === catId);
+    if (c) { title = c.title; list = list.filter(p => p.cat === catId); }
+  }
+  if (!catId || catId === 'todo') list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+  if (sort === 'precio-asc') list.sort((a, b) => a.price - b.price);
+  if (sort === 'precio-desc') list.sort((a, b) => b.price - a.price);
+  if (sort === 'az') list.sort((a, b) => a.name.localeCompare(b.name, 'es'));
+
+  const chips = [{ id: '', name: 'Todo' }, ...CATEGORIES].map(c =>
+    `<a class="chip" href="#/catalogo${c.id ? '/' + c.id : ''}" ${(catId || '') === c.id ? 'aria-current="page"' : ''}>${c.name}</a>`).join('');
+
+  return `
+  <section class="banner">
+    <div class="wrap">
+      <div>
+        <h1>${title}</h1>
+        <p class="crumbs"><a href="#/">Inicio</a> › ${title}</p>
+      </div>
+      <div class="banner__img"><img src="${img(CONFIG.bannerImg)}" alt="Dos modelos con ropa de Tribu Clothes"></div>
+    </div>
+  </section>
+  <div class="wrap collection">
+    <nav class="chips" aria-label="Categorías">${chips}</nav>
+    <div class="toolbar">
+      <span class="toolbar__count">${list.length} ${list.length === 1 ? 'artículo' : 'artículos'}</span>
+      <label>
+        <span class="visually-hidden">Ordenar por</span>
+        <select id="sortSelect">
+          <option value="">Ordenar</option>
+          <option value="precio-asc" ${sort === 'precio-asc' ? 'selected' : ''}>Precio: menor a mayor</option>
+          <option value="precio-desc" ${sort === 'precio-desc' ? 'selected' : ''}>Precio: mayor a menor</option>
+          <option value="az" ${sort === 'az' ? 'selected' : ''}>Nombre: A-Z</option>
+        </select>
+      </label>
+    </div>
+    <div class="grid grid--5">${list.map(card).join('')}</div>
+  </div>`;
+}
+
+function pageProduct(id) {
+  const p = byId(id);
+  if (!p) return pageNotFound();
+  const cat = CATEGORIES.find(c => c.id === p.cat);
+  const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id)
+    .concat(PRODUCTS.filter(x => x.cat !== p.cat && x.temporada)).slice(0, 4);
+  const sizes = p.sizes.length ? `
+    <fieldset class="sizes">
+      <legend>Talla</legend>
+      ${p.sizes.map((s, i) => `<label class="size"><input type="radio" name="size" value="${esc(s)}" ${i === 0 ? 'checked' : ''}><span>${esc(s)}</span></label>`).join('')}
+    </fieldset>` : '';
+  return `
+  <div class="wrap">
+    <div class="product">
+      <div class="product__media">
+        <div class="product__img"><img id="mainImg" src="${img(gallery(p)[0])}" alt="${esc(p.name)}"></div>
+        ${gallery(p).length > 1 ? `<div class="thumbs" role="list">${gallery(p).map((f, i) => `<button type="button" class="thumb" role="listitem" data-src="${img(f)}" aria-label="Ver foto ${i + 1} de ${gallery(p).length}" ${i === 0 ? 'aria-current="true"' : ''}><img src="${img(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+      </div>
+      <div class="product__info">
+        <p class="crumbs" style="margin:0"><a href="#/">Inicio</a> › <a href="#/catalogo/${p.cat}">${cat ? cat.name : 'Catálogo'}</a></p>
+        <h1>${esc(p.name)}</h1>
+        <div class="product__price">${priceHtml(p)} ${badgeHtml(p)}</div>
+        <hr>
+        ${sizes}
+        <div class="buy">
+          <div class="qty" aria-label="Cantidad">
+            <button type="button" id="qtyMinus" aria-label="Quitar uno">−</button>
+            <span id="qtyVal" aria-live="polite">1</span>
+            <button type="button" id="qtyPlus" aria-label="Agregar uno">+</button>
+          </div>
+          <button class="btn btn--wine" type="button" id="addBtn" data-id="${p.id}" ${soldOut(p) ? 'disabled' : ''}>${soldOut(p) ? 'Agotado' : 'Agregar al carrito'}</button>
+          ${favBtn(p, true)}
+        </div>
+        ${typeof p.stock === 'number' && p.stock > 0 && p.stock <= 3 ? `<p class="product__note">Quedan ${p.stock} ${p.stock === 1 ? 'unidad' : 'unidades'}.</p>` : ''}
+        <p class="product__desc">${esc(p.desc)}</p>
+        <p class="product__note">Haces tu pedido por WhatsApp y te confirmamos disponibilidad, envío y forma de pago.</p>
+      </div>
+    </div>
+  </div>
+  ${productBlock('También te puede gustar', related)}`;
+}
+
+function pageContact() {
+  return `
+  <section class="banner"><div class="wrap"><div><h1>Contacto</h1><p class="crumbs"><a href="#/">Inicio</a> › Contacto</p></div><div class="banner__img"><img src="${img(CONFIG.bannerImg)}" alt=""></div></div></section>
+  <div class="wrap contact">
+    <div class="social">
+      <div class="social__box social__box--dark">
+        <h2>Escríbenos por WhatsApp.</h2>
+        <p>Te respondemos sobre tallas, colores, envíos y pedidos.</p>
+        <a class="btn btn--peach" href="${waLink('Hola Tribu, tengo una pregunta.')}" target="_blank" rel="noopener">Escribir</a>
+      </div>
+      <div class="social__box social__box--peach">
+        <h2>Síguenos en Instagram.</h2>
+        <p>@tribuclothescol</p>
+        <a class="btn btn--wine" href="${CONFIG.instagram}" target="_blank" rel="noopener">Seguir</a>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ---- Políticas: edita los textos aquí ---- */
+const POLICIES = {
+  cambios: {
+    title: 'Cambios y devoluciones',
+    updated: 'Diciembre de 2026',
+    intro: 'Queremos que ames lo que compras en Tribu Clothes. Si algo no te queda o llegó con un problema, aquí te contamos cómo te ayudamos.',
+    sections: [
+      ['Cambios por talla o color', [
+        'Puedes solicitar un cambio dentro de los 5 días hábiles siguientes a la entrega de tu pedido.',
+        'La prenda debe estar sin uso, sin lavar, sin olores ni manchas, con todas sus etiquetas y en su empaque original.',
+        'Puedes cambiarla por otra talla o color de la misma referencia, o por otra prenda disponible. Si la nueva prenda cuesta más, pagas la diferencia; si cuesta menos, te damos un saldo a favor para tu próxima compra.',
+        'El costo del envío de ida y vuelta por cambios de talla o color lo asume la clienta.'
+      ]],
+      ['Prendas que no tienen cambio', [
+        'Ropa interior, bodys y medias, por higiene.',
+        'Prendas compradas en liquidación o marcadas como "venta final".',
+        'Prendas con señales de uso, lavado o modificaciones.'
+      ]],
+      ['Garantía por defectos de fábrica', [
+        'Si tu prenda llegó con un defecto de fábrica (costura abierta, falla en la tela, cremallera dañada) o recibiste una prenda distinta a la que pediste, escríbenos dentro de los 15 días calendario siguientes a la entrega.',
+        'Te pedimos fotos o un video del producto y del empaque. Te recomendamos grabar un video al abrir tu paquete.',
+        'Una vez verificamos el defecto, cambiamos la prenda por una igual o, si no hay disponible, por otra de igual valor o te devolvemos el dinero. En estos casos Tribu Clothes asume el costo del envío.'
+      ]],
+      ['Derecho de retracto', [
+        'De acuerdo con el artículo 47 de la Ley 1480 de 2011 (Estatuto del Consumidor), en las compras a distancia puedes retractarte dentro de los 5 días hábiles siguientes a la entrega, cuando la ley lo permita.',
+        'La prenda debe devolverse en el mismo estado en que la recibiste. Los costos de envío de la devolución los asume la clienta.',
+        'Una vez recibimos y revisamos la prenda, te devolvemos el dinero pagado dentro del plazo que establece la ley.'
+      ]],
+      ['Envíos', [
+        'Hacemos envíos a toda Colombia. Al confirmar tu pedido por WhatsApp te informamos el costo y el tiempo estimado de entrega según tu ciudad.',
+        'Si el pedido se devuelve por una dirección incorrecta o porque nadie lo recibió, el nuevo envío lo asume la clienta.'
+      ]],
+      ['¿Cómo solicitar un cambio o garantía?', [
+        'Escríbenos por WhatsApp con tu nombre, el número de tu pedido o la fecha de compra y fotos de la prenda.',
+        'Te respondemos con los pasos y la dirección de envío. No envíes la prenda sin antes hablar con nosotras.'
+      ]]
+    ]
+  },
+  privacidad: {
+    title: 'Política de privacidad',
+    updated: 'Diciembre de 2026',
+    intro: 'En Tribu Clothes cuidamos tus datos personales. Esta política explica qué datos recogemos, para qué los usamos y cuáles son tus derechos, de acuerdo con la Ley 1581 de 2012 y sus decretos reglamentarios.',
+    sections: [
+      ['Responsable del tratamiento', [
+        'Tribu Clothes, con contacto por WhatsApp al +57 311 801 2730 y en Instagram @tribuclothescol.',
+        '[Completar: nombre o razón social del responsable, NIT o cédula, ciudad y correo electrónico de contacto.]'
+      ]],
+      ['Qué datos recogemos', [
+        'Cuando haces un pedido: nombre, número de celular, departamento, ciudad y dirección de entrega.',
+        'Tu carrito y los datos del formulario se guardan solo en tu navegador para que no tengas que escribirlos otra vez. No los guardamos en ningún servidor de la página.',
+        'Los datos que nos compartes al escribirnos por WhatsApp o Instagram.'
+      ]],
+      ['Para qué los usamos', [
+        'Confirmar y gestionar tu pedido, coordinar el pago y el envío.',
+        'Atender cambios, devoluciones, garantías y preguntas.',
+        'Enviarte novedades y promociones, solo si nos das tu autorización. Puedes pedir que dejemos de enviarlas en cualquier momento.'
+      ]],
+      ['Con quién los compartimos', [
+        'Solo con la transportadora que entrega tu pedido, y únicamente los datos necesarios para la entrega.',
+        'No vendemos ni alquilamos tus datos a terceros.'
+      ]],
+      ['Tus derechos', [
+        'Conocer, actualizar y rectificar tus datos.',
+        'Pedir prueba de la autorización que nos diste.',
+        'Saber cómo hemos usado tus datos.',
+        'Revocar tu autorización o pedir que eliminemos tus datos, cuando no exista una obligación legal de conservarlos.',
+        'Presentar quejas ante la Superintendencia de Industria y Comercio.'
+      ]],
+      ['Cómo ejercer tus derechos', [
+        'Escríbenos por WhatsApp o al correo de contacto indicando tu nombre, tu número de celular y lo que necesitas. Responderemos consultas en un máximo de 10 días hábiles y reclamos en un máximo de 15 días hábiles.'
+      ]],
+      ['Vigencia', [
+        'Esta política rige desde su publicación. Si la cambiamos, publicaremos la nueva versión en esta página.'
+      ]]
+    ]
+  }
+};
+function pagePolicy(key) {
+  const d = POLICIES[key];
+  return `
+  <section class="banner"><div class="wrap"><div><h1>${d.title}</h1><p class="crumbs"><a href="#/">Inicio</a> › ${d.title}</p></div><div class="banner__img"><img src="${img(CONFIG.bannerImg)}" alt=""></div></div></section>
+  <div class="wrap policy">
+    <p class="policy__intro">${d.intro}</p>
+    <div class="policy__grid">
+      ${d.sections.map(([h, items]) => `<section class="policy__card"><h2>${h}</h2><ul>${items.map(i => `<li>${esc(i)}</li>`).join('')}</ul></section>`).join('')}
+    </div>
+    <div class="policy__cta">
+      <p>¿Tienes preguntas? Escríbenos y te ayudamos.</p>
+      <a class="btn btn--wine" href="${waLink('Hola Tribu, tengo una pregunta sobre ' + d.title.toLowerCase() + '.')}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
+    <p class="policy__updated">Última actualización: ${d.updated}.</p>
+  </div>`;
+}
+
+const smallBanner = t => `<section class="banner"><div class="wrap"><div><h1>${t}</h1><p class="crumbs"><a href="#/">Inicio</a> › ${t}</p></div><div class="banner__img"><img src="${img(CONFIG.bannerImg)}" alt=""></div></div></section>`;
+
+function pageFavs() {
+  const list = favs.map(byId).filter(Boolean);
+  const hint = CONFIG.firebase && !authUser ? `<p class="product__note"><a href="#/cuenta">Inicia sesión</a> para guardar tus favoritos en todos tus dispositivos.</p>` : '';
+  return `${smallBanner('Mis favoritos')}
+  <div class="wrap collection">${hint}
+    ${list.length ? `<div class="toolbar"><span class="toolbar__count">${list.length} ${list.length === 1 ? 'artículo' : 'artículos'}</span></div><div class="grid grid--5">${list.map(card).join('')}</div>`
+    : `<div class="empty"><h2>Aún no tienes favoritos.</h2><p>Toca el corazón de una prenda para guardarla aquí.</p><a class="btn btn--wine" href="#/catalogo">Ver catálogo</a></div>`}
+  </div>`;
+}
+
+function pageAccount() {
+  if (!CONFIG.firebase) return `${smallBanner('Mi cuenta')}
+  <div class="wrap account"><div class="auth__box"><h2>Muy pronto podrás crear tu cuenta.</h2><p>Mientras tanto, tus favoritos se guardan en este dispositivo.</p><a class="btn btn--wine" href="#/favoritos">Ver mis favoritos</a></div></div>`;
+  if (authUser) return `${smallBanner('Mi cuenta')}
+  <div class="wrap account">
+    <div class="auth__box"><h2>Hola.</h2><p>Iniciaste sesión como ${esc(authUser.email)}.</p><p>Tienes ${favs.length} ${favs.length === 1 ? 'favorito' : 'favoritos'} guardados.</p><a class="btn btn--wine" href="#/favoritos">Ver mis favoritos</a></div>
+    <div class="auth__box auth__box--dark"><h2>¿Necesitas ayuda con un pedido?</h2><p>Escríbenos por WhatsApp y te respondemos.</p><a class="btn btn--peach" href="${waLink('Hola Tribu, tengo una pregunta sobre mi pedido.')}" target="_blank" rel="noopener">Escribir</a><button type="button" class="text-link" id="logoutBtn" style="color:var(--peach)">Cerrar sesión</button></div>
+  </div>`;
+  return `<div class="wrap auth">
+    <div>
+      <h2>Acceder</h2>
+      <form class="auth__box" id="loginForm" data-auth="login" novalidate>
+        <div class="field"><label for="l-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label><input id="l-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="l-pass">Contraseña <span class="req" aria-hidden="true">*</span></label><div class="pw"><input id="l-pass" name="password" type="password" autocomplete="current-password" required><button type="button" data-pw aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <label class="check"><input type="checkbox" name="remember" checked> Recuérdame</label>
+        <p class="form-msg" role="alert"></p>
+        <button class="btn btn--wine" type="submit">Acceder</button>
+        <button type="button" class="text-link" id="forgotBtn">¿Olvidaste la contraseña?</button>
+      </form>
+    </div>
+    <div>
+      <h2>Registrarse</h2>
+      <form class="auth__box auth__box--peach" id="signupForm" data-auth="signup" novalidate>
+        <div class="field"><label for="r-email">Correo electrónico <span class="req" aria-hidden="true">*</span></label><input id="r-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="r-pass">Contraseña <span class="req" aria-hidden="true">*</span></label><div class="pw"><input id="r-pass" name="password" type="password" autocomplete="new-password" minlength="6" required><button type="button" data-pw aria-label="Mostrar contraseña"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button></div></div>
+        <p>Usa al menos 6 caracteres.</p>
+        <p>Tus datos personales se tratarán según nuestra <a href="#/politica-de-privacidad">política de privacidad</a>.</p>
+        <p class="form-msg" role="alert"></p>
+        <button class="btn btn--wine" type="submit">Registrarse</button>
+      </form>
+    </div>
+  </div>`;
+}
+
+function pageNotFound() {
+  return `<div class="wrap contact"><h1>Página no encontrada.</h1><p>Es posible que el enlace sea incorrecto o que la página ya no exista.</p><a class="btn btn--wine" href="#/catalogo">Seguir comprando</a></div>`;
+}
+
+/* ---- Router ---- */
+function render() {
+  const path = location.hash.replace(/^#/, '').split('?')[0] || '/';
+  const [, page, param] = path.split('/');
+  const params = new URLSearchParams(location.hash.split('?')[1] || '');
+  const app = $('#app');
+  let html, nav = '', title = 'Tribu Clothes · Tu estilo, tu poder';
+  const cleanParam = (param || '').split('?')[0];
+  if (!page) { html = pageHome(); nav = 'inicio'; }
+  else if (page === 'catalogo') { html = pageCatalog(cleanParam, params.get('orden')); nav = 'catalogo'; title = 'Catálogo · Tribu Clothes'; }
+  else if (page === 'producto') { html = pageProduct(cleanParam); const p = byId(cleanParam); if (p) title = p.name + ' · Tribu Clothes'; }
+  else if (page === 'contacto') { html = pageContact(); nav = 'contacto'; title = 'Contacto · Tribu Clothes'; }
+  else if (page === 'cambios-y-devoluciones') { html = pagePolicy('cambios'); title = 'Cambios y devoluciones · Tribu Clothes'; }
+  else if (page === 'politica-de-privacidad') { html = pagePolicy('privacidad'); title = 'Política de privacidad · Tribu Clothes'; }
+  else if (page === 'favoritos') { html = pageFavs(); title = 'Mis favoritos · Tribu Clothes'; }
+  else if (page === 'cuenta') { html = pageAccount(); title = 'Mi cuenta · Tribu Clothes'; }
+  else html = pageNotFound();
+  app.innerHTML = html;
+  document.title = title;
+  document.querySelectorAll('[data-nav]').forEach(a => {
+    if (a.dataset.nav === nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+  });
+  window.scrollTo(0, 0);
+  closeMenu();
+  bindPage(cleanParam);
+}
+
+function bindPage(param) {
+  paintInstagram();
+  document.querySelectorAll('form[data-auth]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); handleAuth(f); }));
+  const forgot = $('#forgotBtn'); if (forgot) forgot.onclick = resetPassword;
+  const out = $('#logoutBtn'); if (out) out.onclick = async () => { await fbAuth.signOut(); favs = []; saveFavs(); toast('Cerraste sesión.'); render(); };
+  document.querySelectorAll('[data-pw]').forEach(b => b.onclick = () => {
+    const i = b.previousElementSibling, show = i.type === 'password';
+    i.type = show ? 'text' : 'password'; b.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
+  });
+  const sort = $('#sortSelect');
+  if (sort) sort.addEventListener('change', () => {
+    const base = location.hash.split('?')[0];
+    location.hash = base + (sort.value ? '?orden=' + sort.value : '');
+  });
+  document.querySelectorAll('.thumb').forEach(t => t.onclick = () => {
+    $('#mainImg').src = t.dataset.src;
+    document.querySelectorAll('.thumb').forEach(x => x.removeAttribute('aria-current'));
+    t.setAttribute('aria-current', 'true');
+  });
+  const add = $('#addBtn');
+  if (add) {
+    let qty = 1;
+    const val = $('#qtyVal');
+    $('#qtyMinus').onclick = () => { qty = Math.max(1, qty - 1); val.textContent = qty; };
+    const pr = byId(add.dataset.id);
+    const max = typeof pr.stock === 'number' ? pr.stock : 20;
+    $('#qtyPlus').onclick = () => { qty = Math.min(max, qty + 1); val.textContent = qty; };
+    add.onclick = () => {
+      const s = document.querySelector('input[name="size"]:checked');
+      addToCart(add.dataset.id, s ? s.value : '', qty);
+      openCart();
+    };
+  }
+}
+
+/* ---- Carrito: panel ---- */
+function renderCart() {
+  const body = $('#drawerBody');
+  if (!cart.length) {
+    body.innerHTML = `<div class="empty"><p>Tu carrito está vacío.</p><a class="btn btn--wine" href="#/catalogo" data-close-cart>Ver catálogo</a></div>`;
+    return;
+  }
+  const lines = cart.map((l, i) => {
+    const p = byId(l.id);
+    return `
+    <div class="line">
+      <div class="line__img"><img src="${img(p.img)}" alt=""></div>
+      <div>
+        <div class="line__title">${esc(p.name)}</div>
+        ${l.size ? `<div class="line__meta">Talla: ${esc(l.size)}</div>` : ''}
+        <div class="line__meta">${priceHtml(p)}</div>
+        <div class="line__row">
+          <div class="qty">
+            <button type="button" data-qty="${i}" data-d="-1" aria-label="Quitar uno de ${esc(p.name)}">−</button>
+            <span>${l.qty}</span>
+            <button type="button" data-qty="${i}" data-d="1" aria-label="Agregar uno de ${esc(p.name)}">+</button>
+          </div>
+          <button type="button" class="line__remove" data-remove="${i}">Quitar</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  const prev = (() => { try { return JSON.parse(localStorage.getItem('tribu_datos') || '{}'); } catch (e) { return {}; } })();
+  const v = k => esc(prev[k] || '');
+
+  body.innerHTML = `
+    ${lines}
+    <div class="totals"><span>Total</span><span>${money(cartTotal())}</span></div>
+    <form class="wa" id="waForm" novalidate>
+      <p class="wa__intro">Completa tus datos y te escribimos por WhatsApp para confirmar tu pedido. Hacemos envíos solo dentro de Colombia.</p>
+      <div class="field">
+        <label for="f-nombre">Nombre completo</label>
+        <input id="f-nombre" name="nombre" autocomplete="name" value="${v('nombre')}" required>
+        <p class="hint" data-err="nombre" hidden>Escribe tu nombre y apellido.</p>
+      </div>
+      <div class="field">
+        <label for="f-telefono">Celular</label>
+        <input id="f-telefono" name="telefono" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="Ej: 311 801 2730" value="${v('telefono')}" required>
+        <p class="hint" data-err="telefono" hidden>Escribe un celular colombiano de 10 dígitos que empiece por 3.</p>
+      </div>
+      <div class="field">
+        <label for="f-departamento">Departamento</label>
+        <select id="f-departamento" name="departamento" autocomplete="address-level1" required>
+          <option value="">Selecciona tu departamento</option>
+          ${DEPARTAMENTOS.map(d => `<option ${prev.departamento === d ? 'selected' : ''}>${d}</option>`).join('')}
+        </select>
+        <p class="hint" data-err="departamento" hidden>Selecciona tu departamento.</p>
+      </div>
+      <div class="field">
+        <label for="f-ciudad">Ciudad o municipio</label>
+        <input id="f-ciudad" name="ciudad" list="ciudades" autocomplete="address-level2" value="${v('ciudad')}" required>
+        <datalist id="ciudades">${CIUDADES.map(c => `<option value="${c}">`).join('')}</datalist>
+        <p class="hint" data-err="ciudad" hidden>Escribe una ciudad o municipio de Colombia, sin números.</p>
+      </div>
+      <div class="field">
+        <label for="f-direccion">Dirección</label>
+        <input id="f-direccion" name="direccion" autocomplete="street-address" placeholder="Ej: Calle 45 # 12-30, Apto 301" value="${v('direccion')}" required>
+        <p class="hint" data-err="direccion" hidden>Escribe la dirección completa, por ejemplo: Calle 45 # 12-30 o Carrera 7 # 80-15.</p>
+      </div>
+      <p class="wa__intro" style="font-size:12px;color:var(--muted)">Al enviar tu pedido aceptas el uso de tus datos según nuestra <a href="#/politica-de-privacidad" data-close-cart>política de privacidad</a>.</p>
+      <p class="wa__error" role="alert" hidden>Revisa los campos marcados para enviar tu pedido.</p>
+      <button class="btn btn--wine btn--block" type="submit">
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.2c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2Zm0 18.15a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.23 8.23 0 1 1 6.98 3.86Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.12-.17.25-.64.81-.78.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.12-.14.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.56.12.17 1.75 2.67 4.23 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.67-1.18.21-.58.21-1.07.14-1.18-.06-.1-.22-.17-.47-.29Z"/></svg>
+        Enviar pedido por WhatsApp
+      </button>
+    </form>`;
+}
+
+/* ---- Validación (solo Colombia) ---- */
+const STREET = /(^|\s)(calle|cl|cll|carrera|cra|cr|kr|kra|avenida|av|ak|ac|diagonal|dg|diag|transversal|tv|tr|trans|circular|cq|autopista|aut|km|kil[oó]metro|manzana|mz|vereda|vda|v[ií]a|sector|barrio|conjunto|edificio|casa|lote|finca)\b\.?/i;
+const RULES = {
+  nombre: v => v.length >= 5 && /\s/.test(v) && !/\d/.test(v),
+  telefono: v => { let d = v.replace(/\D/g, ''); if (d.length === 12 && d.startsWith('57')) d = d.slice(2); return /^3\d{9}$/.test(d); },
+  departamento: v => v !== '',
+  ciudad: v => v.length >= 3 && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ.\s'-]+$/.test(v),
+  direccion: v => v.length >= 8 && STREET.test(v) && /\d/.test(v)
+};
+
+function submitOrder(form) {
+  const out = cart.filter(l => soldOut(byId(l.id)));
+  if (out.length) { toast('Quita del carrito los productos agotados para continuar.'); return; }
+  const values = {}; let firstBad = null;
+  Object.keys(RULES).forEach(k => {
+    const input = form.elements[k];
+    const value = (input.value || '').trim().replace(/\s+/g, ' ');
+    const ok = RULES[k](value);
+    input.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    form.querySelector(`[data-err="${k}"]`).hidden = ok;
+    if (!ok && !firstBad) firstBad = input;
+    values[k] = value;
+  });
+  form.querySelector('.wa__error').hidden = !firstBad;
+  if (firstBad) { firstBad.focus(); return; }
+
+  try { localStorage.setItem('tribu_datos', JSON.stringify(values)); } catch (e) {}
+  let phone = values.telefono.replace(/\D/g, ''); if (phone.length === 12) phone = phone.slice(2);
+  phone = phone.slice(0, 3) + ' ' + phone.slice(3, 6) + ' ' + phone.slice(6);
+
+  const lines = ['Hola Tribu, quiero hacer este pedido:', ''];
+  cart.forEach(l => {
+    const p = byId(l.id);
+    lines.push('• ' + p.name + (l.size ? ' (Talla ' + l.size + ')' : '') + ' x' + l.qty + ' – ' + money(priceOf(p) * l.qty));
+  });
+  lines.push('', 'Total: ' + money(cartTotal()), '', 'Mis datos:',
+    'Nombre: ' + values.nombre, 'Celular: ' + phone,
+    'Ciudad: ' + values.ciudad + ', ' + values.departamento, 'Dirección: ' + values.direccion);
+  window.open(waLink(lines.join('\n')), '_blank', 'noopener');
+}
+
+/* ---- Abrir / cerrar ---- */
+function openCart() { renderCart(); $('#drawer').classList.add('is-open'); $('#overlay').classList.add('is-open'); $('#drawer').setAttribute('aria-hidden', 'false'); document.body.style.overflow = 'hidden'; setTimeout(() => $('#cartClose').focus(), 50); }
+function closeCart() { $('#drawer').classList.remove('is-open'); $('#overlay').classList.remove('is-open'); $('#drawer').setAttribute('aria-hidden', 'true'); document.body.style.overflow = ''; }
+function openMenu() { $('#mobileMenu').classList.add('is-open'); $('#mobileMenu').setAttribute('aria-hidden', 'false'); $('#menuOpen').setAttribute('aria-expanded', 'true'); }
+function closeMenu() { $('#mobileMenu').classList.remove('is-open'); $('#mobileMenu').setAttribute('aria-hidden', 'true'); $('#menuOpen').setAttribute('aria-expanded', 'false'); }
+
+/* ---- Eventos globales ---- */
+$('#cartOpen').onclick = openCart;
+$('#cartClose').onclick = closeCart;
+$('#overlay').onclick = closeCart;
+$('#menuOpen').onclick = openMenu;
+$('#menuClose').onclick = closeMenu;
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeCart(); closeMenu(); } });
+$('#drawerBody').addEventListener('click', e => {
+  const q = e.target.closest('[data-qty]'), r = e.target.closest('[data-remove]');
+  if (e.target.closest('[data-close-cart]')) closeCart();
+  if (q) { const l = cart[+q.dataset.qty]; const p = byId(l.id); const d = +q.dataset.d;
+    const inCart = cart.filter(x => x.id === l.id).reduce((s, x) => s + x.qty, 0);
+    if (d > 0 && typeof p.stock === 'number' && inCart >= p.stock) { toast('No hay más unidades disponibles de este producto.'); return; }
+    l.qty += d; if (l.qty < 1) cart.splice(+q.dataset.qty, 1); saveCart(); renderCart(); }
+  if (r) { cart.splice(+r.dataset.remove, 1); saveCart(); renderCart(); }
+});
+$('#drawerBody').addEventListener('submit', e => { e.preventDefault(); submitOrder(e.target); });
+$('#drawerBody').addEventListener('change', e => {
+  if (e.target.name === 'departamento' && e.target.value === 'Bogotá D.C.') { const c = $('#f-ciudad'); if (!c.value) c.value = 'Bogotá'; }
+});
+window.addEventListener('hashchange', render);
+document.addEventListener('click', e => { const f = e.target.closest('[data-fav]'); if (f) { e.preventDefault(); toggleFav(f.dataset.fav); } });
+
+/* ---- Mensajes ---- */
+let toastTimer;
+function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('is-visible'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('is-visible'), 2800); }
+
+/* ---- Datos desde Google Sheets (panel de la dueña) ---- */
+function parseCsv(text) {
+  const rows = []; let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { field += '"'; i++; } else q = false; } else field += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; row.push(field); rows.push(row); row = []; field = ''; }
+    else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  const head = (rows.shift() || []).map(h => h.trim().toLowerCase());
+  return rows.filter(r => r.some(v => v.trim())).map(r => Object.fromEntries(head.map((h, i) => [h, (r[i] || '').trim()])));
+}
+const num = v => { const t = String(v == null ? '' : v).trim(); if (!t) return null; const n = Number(t.replace(/[.,]\d{1,2}$/, '').replace(/[^\d]/g, '')); return isNaN(n) ? null : n; };
+async function loadSheets() {
+  const jobs = [];
+  if (CONFIG.productosCsv) jobs.push(fetch(CONFIG.productosCsv).then(r => r.text()).then(t => {
+    const list = parseCsv(t).filter(r => r.id && r.nombre && (r.activo || r.visible || 'si').toLowerCase() !== 'no').map(r => ({
+      id: r.id, name: r.nombre, cat: r.categoria, price: num(r.precio) || 0, offer: num(r.precio_oferta),
+      stock: num(r.cantidad), sizes: r.tallas ? r.tallas.split(',').map(s => s.trim()).filter(Boolean) : [],
+      img: (r.foto || '').split(',')[0].trim(), imgs: (r.foto || '').split(',').map(f => f.trim()).filter(Boolean), desc: r.descripcion || '', nuevo: num(r.nuevo) || 999, temporada: (r.temporada || '').toLowerCase() === 'si'
+    }));
+    if (list.length) { PRODUCTS = list; cart = cart.filter(l => byId(l.id)); saveCart(); }
+  }));
+  if (CONFIG.categoriasCsv) jobs.push(fetch(CONFIG.categoriasCsv).then(r => r.text()).then(t => {
+    const list = parseCsv(t).filter(r => r.id && r.nombre && (r.activo || 'si').toLowerCase() !== 'no')
+      .map(r => ({ id: r.id.trim().toLowerCase(), name: r.nombre, title: r.titulo || r.nombre, orden: num(r.orden) || 999 }))
+      .sort((a, b) => a.orden - b.orden);
+    if (list.length) { CATEGORIES = list; buildNav(); }
+  }));
+  if (CONFIG.anunciosCsv) jobs.push(fetch(CONFIG.anunciosCsv).then(r => r.text()).then(t => {
+    const list = parseCsv(t).filter(r => r.texto && (r.activo || 'si').toLowerCase() !== 'no').map(r => r.texto);
+    if (list.length) { CONFIG.announcements = list; ai = 0; showAnnounce(); }
+  }));
+  await Promise.allSettled(jobs);
+}
+
+/* ---- Contenido fijo ---- */
+$('#logo').src = img(CONFIG.logo);
+$('#year').textContent = new Date().getFullYear();
+['#footerIg', '#footerIg2'].forEach(s => $(s).href = CONFIG.instagram);
+$('#footerWa').href = waLink('Hola Tribu, tengo una pregunta.');
+$('#waFloat').href = waLink('Hola Tribu, quiero más información.');
+function buildNav() {
+  $('#footerCats').innerHTML = CATEGORIES.map(c => `<li><a href="#/catalogo/${c.id}">${esc(c.name)}</a></li>`).join('');
+  $('#mobileLinks').innerHTML = `<li><a href="#/">Inicio</a></li><li><a href="#/catalogo">Catálogo</a></li>` +
+    CATEGORIES.map(c => `<li><a href="#/catalogo/${c.id}">${esc(c.name)}</a></li>`).join('') + `<li><a href="#/favoritos">Mis favoritos</a></li><li><a href="#/cuenta">Mi cuenta</a></li><li><a href="#/contacto">Contacto</a></li>`;
+}
+buildNav();
+
+/* ---- Anuncios rotativos ---- */
+let ai = 0;
+const showAnnounce = () => { $('#announceText').textContent = CONFIG.announcements[ai]; };
+document.querySelectorAll('[data-announce]').forEach(b => b.onclick = () => { ai = (ai + +b.dataset.announce + CONFIG.announcements.length) % CONFIG.announcements.length; showAnnounce(); });
+setInterval(() => { ai = (ai + 1) % CONFIG.announcements.length; showAnnounce(); }, 4000);
+
+showAnnounce();
+updateCount();
+saveFavs();
+render();
+initAuth();
+loadInstagram();
+loadSheets().then(() => { if (CONFIG.productosCsv || CONFIG.categoriasCsv) render(); saveFavs(); });
+</script>
+</body>
+</html>
