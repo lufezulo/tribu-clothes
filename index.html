@@ -146,6 +146,14 @@
   .size span { display: inline-flex; min-width: 52px; min-height: 44px; align-items: center; justify-content: center; padding: 8px 14px; border: 1px solid var(--line); cursor: pointer; }
   .size input:checked + span { border-color: var(--wine); background: var(--wine); color: var(--white); }
   .size input:focus-visible + span { outline: 2px solid var(--wine); outline-offset: 2px; }
+  .size span .dot { margin-right: 8px; }
+  .dot { font-style: normal; display: inline-block; width: 16px; height: 16px; border-radius: 50%; border: 1px solid rgba(36, 22, 26, .2); flex: 0 0 16px; }
+  .size input:checked + span .dot { border-color: var(--white); }
+  .card__dots { display: flex; align-items: center; gap: 6px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+  .card__dots .dot { width: 14px; height: 14px; flex-basis: 14px; }
+  .picker + .picker { margin-top: 16px; }
+  .picker legend { margin-bottom: 8px; }
+  .picker legend b { font-weight: 500; }
   .buy { display: flex; gap: 12px; }
   .qty { display: inline-flex; align-items: center; border: 1px solid var(--line); }
   .qty button { width: 44px; height: 46px; background: none; border: 0; cursor: pointer; font-size: 18px; }
@@ -296,6 +304,22 @@
     .auth__box { padding: 24px; }
     .ig-head { flex-direction: column; align-items: flex-start; }
   }
+  /* Pedidos */
+  .orders { padding: 0 0 80px; }
+  .orders h2 { margin-bottom: 20px; }
+  .orders__list { display: grid; gap: 16px; }
+  .order { border: 1px solid var(--line); padding: 24px; display: grid; gap: 12px; }
+  .order__head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; align-items: center; }
+  .order__id { font-weight: 600; }
+  .order__date { color: var(--muted); font-size: 14px; }
+  .order__items { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+  .order__foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+  .order__total { font-weight: 600; font-size: 17px; }
+  .status { display: inline-flex; align-items: center; min-height: 28px; padding: 2px 12px; font-size: 13px; font-weight: 500; background: var(--peach); color: var(--wine); }
+  .status--confirmado { background: #E3EEF9; color: #1F4E7A; }
+  .status--enviado { background: #FFF1CC; color: #6B4A00; }
+  .status--entregado { background: #DDF1E4; color: #1E5B34; }
+  .status--cancelado { background: #EDEAEA; color: var(--muted); }
   /* WhatsApp flotante */
   .wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 30; width: 60px; height: 60px; border-radius: 50%; background: #25D366; color: #fff; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.22); transition: transform .15s; }
   .wa-float:hover { transform: scale(1.06); }
@@ -424,6 +448,8 @@ const CONFIG = {
     messagingSenderId: '753535639913',
     appId: '1:753535639913:web:c56d443200e96dc2f81df8'
   },
+  // Link de la App web del script de la hoja (guarda pedidos y devuelve su estado).
+  pedidosApi: '',
   productosCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTZgPpUb-4zeLH1Hfc2VDFnUDCGsGS5eiUcjXLaBa_C4kn75iNu23KmMbkSJgsxyFidFn_njNiiD442/pub?gid=1841933116&single=true&output=csv',
   anunciosCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTZgPpUb-4zeLH1Hfc2VDFnUDCGsGS5eiUcjXLaBa_C4kn75iNu23KmMbkSJgsxyFidFn_njNiiD442/pub?gid=919341831&single=true&output=csv',
   categoriasCsv: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTZgPpUb-4zeLH1Hfc2VDFnUDCGsGS5eiUcjXLaBa_C4kn75iNu23KmMbkSJgsxyFidFn_njNiiD442/pub?gid=1066674467&single=true&output=csv',
@@ -486,6 +512,17 @@ const priceHtml = p => (p.offer && p.offer < p.price)
   : money(p.price);
 const badgeHtml = p => soldOut(p) ? '<span class="badge badge--out">Agotado</span>'
   : (p.offer && p.offer < p.price) ? `<span class="badge">-${Math.round((1 - p.offer / p.price) * 100)}%</span>` : '';
+const COLORES = {
+  negro: '#1C1A1A', blanco: '#FFFFFF', gris: '#8E8C8C', 'gris claro': '#C9C7C5', 'gris oscuro': '#4A4848', cafe: '#6B4329', chocolate: '#4A2E1C',
+  beige: '#D9C3A5', camel: '#B98A55', arena: '#D8C8AE', crema: '#F2E8D5', marfil: '#F6F1E4', hueso: '#EFE8DA', nude: '#E3BFA3',
+  vino: '#7A1F33', vinotinto: '#7A1F33', burgundy: '#7A1F33', rojo: '#C0262D', rosado: '#E7A1B0', rosa: '#E7A1B0', fucsia: '#C2185B', palo: '#E8C3C3', 'palo de rosa': '#E8C3C3',
+  azul: '#2D4E8A', 'azul oscuro': '#1E2C4F', 'azul claro': '#9CC3E6', celeste: '#9CC3E6', navy: '#1E2C4F', jean: '#5B7BA6', denim: '#5B7BA6',
+  verde: '#3C7A4A', 'verde oliva': '#6B6B3A', oliva: '#6B6B3A', militar: '#5B5B3C', menta: '#BFE3D0',
+  amarillo: '#F2C94C', mostaza: '#C99A2E', naranja: '#E77E3A', terracota: '#B5563A', morado: '#6A3D8F', lila: '#C3A6D8', lavanda: '#C3A6D8'
+};
+const colorOf = name => COLORES[norm(name).trim()];
+const dotHtml = name => { const c = colorOf(name); return c ? `<i class="dot" style="background:${c}" aria-hidden="true"></i>` : ''; };
+const optText = l => [l.size ? 'Talla ' + l.size : '', l.opt ? (l.optLabel || 'Color') + ' ' + l.opt : ''].filter(Boolean).join(', ');
 const waLink = text => 'https://wa.me/' + CONFIG.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
 
 /* ---- Carrito (se guarda en el navegador) ---- */
@@ -500,14 +537,15 @@ function updateCount() {
   el.textContent = n;
   $('#cartOpen').setAttribute('aria-label', 'Abrir carrito, ' + n + (n === 1 ? ' producto' : ' productos'));
 }
-function addToCart(id, size, qty) {
-  const line = cart.find(l => l.id === id && l.size === size);
+function addToCart(id, size, qty, opt) {
+  opt = opt || '';
+  const line = cart.find(l => l.id === id && l.size === size && (l.opt || '') === opt);
   const p = byId(id);
   const max = typeof p.stock === 'number' ? p.stock : 99;
   const inCart = cart.filter(l => l.id === id).reduce((s, l) => s + l.qty, 0);
   qty = Math.min(qty, max - inCart);
   if (qty <= 0) { toast('No hay más unidades disponibles de este producto.'); return; }
-  if (line) line.qty += qty; else cart.push({ id, size, qty });
+  if (line) line.qty += qty; else cart.push({ id, size, qty, opt, optLabel: p.optLabel || 'Color' });
   saveCart();
 }
 
@@ -557,6 +595,7 @@ async function initAuth() {
       try {
         const doc = await fbDb.collection('usuarios').doc(u.uid).get();
         const remote = doc.exists ? (doc.data().favoritos || []) : [];
+        if (doc.exists && doc.data().envio) { try { localStorage.setItem('tribu_datos', JSON.stringify(doc.data().envio)); } catch (e) {} }
         favs = [...new Set([...remote, ...favs])];
         saveFavs(); await syncFavs();
       } catch (e) { console.warn(e); }
@@ -608,6 +647,64 @@ async function resetPassword() {
   catch (e) { setMsg(form, authError(e)); }
 }
 
+/* ---- Pedidos ---- */
+const ESTADO_INICIAL = 'Enviado por WhatsApp';
+const newOrderId = () => 'T' + Date.now().toString(36).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+let lastOrder = null;
+function orderFor(values) {
+  const items = cart.map(l => { const p = byId(l.id); return { id: p.id, name: p.name, size: l.size || '', opt: l.opt || '', optLabel: l.optLabel || '', qty: l.qty, price: priceOf(p) }; });
+  const firma = JSON.stringify(items);
+  if (lastOrder && lastOrder.firma === firma) { lastOrder.envio = values; return lastOrder; }
+  lastOrder = { firma, id: newOrderId(), fecha: new Date().toISOString(), items, total: cartTotal(), envio: values };
+  return lastOrder;
+}
+function saveOrder(o) {
+  const data = { id: o.id, fecha: o.fecha, items: o.items, total: o.total, envio: o.envio, email: authUser ? authUser.email : '' };
+  if (CONFIG.pedidosApi) {
+    const body = JSON.stringify(data);
+    try {
+      if (!(navigator.sendBeacon && navigator.sendBeacon(CONFIG.pedidosApi, new Blob([body], { type: 'text/plain;charset=utf-8' }))))
+        fetch(CONFIG.pedidosApi, { method: 'POST', mode: 'no-cors', body });
+    } catch (e) { console.warn('pedido', e); }
+  }
+  if (authUser && fbDb) {
+    const ref = fbDb.collection('usuarios').doc(authUser.uid);
+    ref.collection('pedidos').doc(o.id).set(data).catch(e => console.warn(e));
+    ref.set({ envio: o.envio }, { merge: true }).catch(e => console.warn(e));
+  }
+}
+const statusClass = st => 'status status--' + norm(st).split(' ')[0];
+const fechaCorta = iso => { try { return new Date(iso).toLocaleDateString('es-CO', { day: 'numeric', month: 'short', year: 'numeric' }); } catch (e) { return ''; } };
+let myOrders = [];
+async function loadOrders() {
+  const box = $('#ordersBox'); if (!box || !authUser || !fbDb) return;
+  try {
+    const snap = await fbDb.collection('usuarios').doc(authUser.uid).collection('pedidos').orderBy('fecha', 'desc').limit(20).get();
+    myOrders = snap.docs.map(d => d.data());
+    let estados = {};
+    if (CONFIG.pedidosApi && myOrders.length) {
+      try { estados = await (await fetch(CONFIG.pedidosApi + '?ids=' + myOrders.map(o => o.id).join(','))).json(); } catch (e) { console.warn(e); }
+    }
+    if (!$('#ordersBox')) return;
+    $('#ordersBox').innerHTML = myOrders.length ? myOrders.map((o, i) => {
+      const st = estados[o.id] || ESTADO_INICIAL;
+      return `<article class="order">
+        <div class="order__head"><div><span class="order__id">Pedido #${esc(o.id)}</span> <span class="order__date">· ${fechaCorta(o.fecha)}</span></div><span class="${statusClass(st)}">${esc(st)}</span></div>
+        <ul class="order__items">${o.items.map(it => `<li>${esc(it.name)}${optText(it) ? ' · ' + esc(optText(it)) : ''} · x${it.qty}</li>`).join('')}</ul>
+        <div class="order__foot"><span class="order__total">${money(o.total)}</span><button type="button" class="btn btn--outline" data-reorder="${i}">Volver a pedir</button></div>
+      </article>`;
+    }).join('') : `<div class="auth__box"><p>Aún no tienes pedidos. Cuando hagas uno con tu sesión iniciada, aparecerá aquí.</p><a class="btn btn--wine" href="#/catalogo">Ver catálogo</a></div>`;
+  } catch (e) { console.warn(e); $('#ordersBox').innerHTML = '<p class="product__note">No pudimos cargar tus pedidos. Recarga la página.</p>'; }
+}
+function reorder(i) {
+  const o = myOrders[i]; if (!o) return;
+  let n = 0;
+  o.items.forEach(it => { const p = byId(it.id); if (p && !soldOut(p)) { addToCart(p.id, it.size, it.qty, it.opt); n++; } });
+  if (!n) { toast('Los productos de este pedido ya no están disponibles.'); return; }
+  if (n < o.items.length) toast('Algunos productos ya no están disponibles.');
+  openCart();
+}
+
 /* ---- Instagram ---- */
 let igPosts = [];
 async function loadInstagram() {
@@ -622,6 +719,7 @@ async function loadInstagram() {
       alt: (x.prunedCaption || x.caption || 'Publicación de Tribu Clothes en Instagram').slice(0, 120)
     })).filter(x => x.img && x.url).slice(0, 6);
     paintInstagram();
+  loadOrders();
   } catch (e) { console.warn('Instagram', e); }
 }
 function paintInstagram() {
@@ -640,6 +738,7 @@ const card = p => `
     <div class="card__img">${badgeHtml(p)}<img src="${img(p.img)}" alt="${esc(p.name)}" loading="lazy"></div>
     <div class="card__title">${esc(p.name)}</div>
     <div class="card__price">${priceHtml(p)}</div>
+    ${(p.opts || []).length > 1 && (p.opts || []).some(colorOf) ? `<div class="card__dots">${p.opts.slice(0, 5).map(dotHtml).join('')}${p.opts.length > 5 ? '+' + (p.opts.length - 5) : ''}<span class="visually-hidden">${p.opts.length} opciones</span></div>` : ''}
   </a></div>`;
 
 const productBlock = (title, list, link, linkText, peach) => `
@@ -743,8 +842,14 @@ function pageProduct(id) {
   const cat = CATEGORIES.find(c => c.id === p.cat);
   const related = PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id)
     .concat(PRODUCTS.filter(x => x.cat !== p.cat && x.temporada)).slice(0, 4);
+  const optLabel = p.optLabel || 'Color';
+  const opts = (p.opts || []).length ? `
+    <fieldset class="sizes picker">
+      <legend>${esc(optLabel)}: <b id="optName">${esc(p.opts[0])}</b></legend>
+      ${p.opts.map((o, i) => `<label class="size"><input type="radio" name="opt" value="${esc(o)}" ${i === 0 ? 'checked' : ''}><span>${dotHtml(o)}${esc(o)}</span></label>`).join('')}
+    </fieldset>` : '';
   const sizes = p.sizes.length ? `
-    <fieldset class="sizes">
+    <fieldset class="sizes picker">
       <legend>Talla</legend>
       ${p.sizes.map((s, i) => `<label class="size"><input type="radio" name="size" value="${esc(s)}" ${i === 0 ? 'checked' : ''}><span>${esc(s)}</span></label>`).join('')}
     </fieldset>` : '';
@@ -760,6 +865,7 @@ function pageProduct(id) {
         <h1>${esc(p.name)}</h1>
         <div class="product__price">${priceHtml(p)} ${badgeHtml(p)}</div>
         <hr>
+        ${opts}
         ${sizes}
         <div class="buy">
           <div class="qty" aria-label="Cantidad">
@@ -911,7 +1017,8 @@ function pageAccount() {
   <div class="wrap account">
     <div class="auth__box"><h2>Hola.</h2><p>Iniciaste sesión como ${esc(authUser.email)}.</p><p>Tienes ${favs.length} ${favs.length === 1 ? 'favorito' : 'favoritos'} guardados.</p><a class="btn btn--wine" href="#/favoritos">Ver mis favoritos</a></div>
     <div class="auth__box auth__box--dark"><h2>¿Necesitas ayuda con un pedido?</h2><p>Escríbenos por WhatsApp y te respondemos.</p><a class="btn btn--peach" href="${waLink('Hola Tribu, tengo una pregunta sobre mi pedido.')}" target="_blank" rel="noopener">Escribir</a><button type="button" class="text-link" id="logoutBtn" style="color:var(--peach)">Cerrar sesión</button></div>
-  </div>`;
+  </div>
+  <section class="wrap orders" aria-labelledby="ordersTitle"><h2 id="ordersTitle">Mis pedidos</h2><div class="orders__list" id="ordersBox"><p class="product__note">Cargando tus pedidos…</p></div></section>`;
   return `<div class="wrap auth">
     <div>
       <h2>Acceder</h2>
@@ -987,6 +1094,7 @@ function render() {
 }
 
 function bindPage(param) {
+  document.querySelectorAll('input[name="opt"]').forEach(r => r.onchange = () => { $('#optName').textContent = r.value; });
   const sf = $('#searchForm');
   if (sf) {
     const si = $('#searchInput');
@@ -996,7 +1104,7 @@ function bindPage(param) {
   paintInstagram();
   document.querySelectorAll('form[data-auth]').forEach(f => f.addEventListener('submit', e => { e.preventDefault(); handleAuth(f); }));
   const forgot = $('#forgotBtn'); if (forgot) forgot.onclick = resetPassword;
-  const out = $('#logoutBtn'); if (out) out.onclick = async () => { await fbAuth.signOut(); favs = []; saveFavs(); toast('Cerraste sesión.'); render(); };
+  const out = $('#logoutBtn'); if (out) out.onclick = async () => { await fbAuth.signOut(); favs = []; saveFavs(); try { localStorage.removeItem('tribu_datos'); } catch (e) {} toast('Cerraste sesión.'); render(); };
   document.querySelectorAll('[data-pw]').forEach(b => b.onclick = () => {
     const i = b.previousElementSibling, show = i.type === 'password';
     i.type = show ? 'text' : 'password'; b.setAttribute('aria-label', show ? 'Ocultar contraseña' : 'Mostrar contraseña');
@@ -1021,7 +1129,8 @@ function bindPage(param) {
     $('#qtyPlus').onclick = () => { qty = Math.min(max, qty + 1); val.textContent = qty; };
     add.onclick = () => {
       const s = document.querySelector('input[name="size"]:checked');
-      addToCart(add.dataset.id, s ? s.value : '', qty);
+      const o = document.querySelector('input[name="opt"]:checked');
+      addToCart(add.dataset.id, s ? s.value : '', qty, o ? o.value : '');
       openCart();
     };
   }
@@ -1041,7 +1150,7 @@ function renderCart() {
       <div class="line__img"><img src="${img(p.img)}" alt=""></div>
       <div>
         <div class="line__title">${esc(p.name)}</div>
-        ${l.size ? `<div class="line__meta">Talla: ${esc(l.size)}</div>` : ''}
+        ${optText(l) ? `<div class="line__meta">${esc(optText(l))}</div>` : ''}
         <div class="line__meta">${priceHtml(p)}</div>
         <div class="line__row">
           <div class="qty">
@@ -1131,10 +1240,12 @@ function submitOrder(form) {
   let phone = values.telefono.replace(/\D/g, ''); if (phone.length === 12) phone = phone.slice(2);
   phone = phone.slice(0, 3) + ' ' + phone.slice(3, 6) + ' ' + phone.slice(6);
 
-  const lines = ['Hola Tribu, quiero hacer este pedido:', ''];
+  const order = orderFor(values);
+  saveOrder(order);
+  const lines = ['Hola Tribu, quiero hacer este pedido:', 'Pedido #' + order.id, ''];
   cart.forEach(l => {
     const p = byId(l.id);
-    lines.push('• ' + p.name + (l.size ? ' (Talla ' + l.size + ')' : '') + ' x' + l.qty + ' – ' + money(priceOf(p) * l.qty));
+    lines.push('• ' + p.name + (optText(l) ? ' (' + optText(l) + ')' : '') + ' x' + l.qty + ' – ' + money(priceOf(p) * l.qty));
   });
   lines.push('', 'Total: ' + money(cartTotal()), '', 'Mis datos:',
     'Nombre: ' + values.nombre, 'Celular: ' + phone,
@@ -1169,6 +1280,7 @@ $('#drawerBody').addEventListener('change', e => {
   if (e.target.name === 'departamento' && e.target.value === 'Bogotá D.C.') { const c = $('#f-ciudad'); if (!c.value) c.value = 'Bogotá'; }
 });
 window.addEventListener('hashchange', render);
+document.addEventListener('click', e => { const r = e.target.closest('[data-reorder]'); if (r) reorder(+r.dataset.reorder); });
 document.addEventListener('click', e => { const f = e.target.closest('[data-fav]'); if (f) { e.preventDefault(); toggleFav(f.dataset.fav); } });
 
 /* ---- Mensajes ---- */
@@ -1196,7 +1308,7 @@ async function loadSheets() {
   if (CONFIG.productosCsv) jobs.push(fetch(CONFIG.productosCsv).then(r => r.text()).then(t => {
     const list = parseCsv(t).filter(r => r.id && r.nombre && (r.activo || r.visible || 'si').toLowerCase() !== 'no').map(r => ({
       id: r.id, name: r.nombre, cat: r.categoria, price: num(r.precio) || 0, offer: num(r.precio_oferta),
-      stock: num(r.cantidad), sizes: r.tallas ? r.tallas.split(',').map(s => s.trim()).filter(Boolean) : [],
+      stock: num(r.cantidad), opts: r.opciones ? r.opciones.split(',').map(s => s.trim()).filter(Boolean) : [], optLabel: (r.opciones_titulo || '').trim() || 'Color', sizes: r.tallas ? r.tallas.split(',').map(s => s.trim()).filter(Boolean) : [],
       img: (r.foto || '').split(',')[0].trim(), imgs: (r.foto || '').split(',').map(f => f.trim()).filter(Boolean), desc: r.descripcion || '', nuevo: num(r.nuevo) || 999, temporada: (r.temporada || '').toLowerCase() === 'si'
     }));
     if (list.length) { PRODUCTS = list; cart = cart.filter(l => byId(l.id)); saveCart(); }
