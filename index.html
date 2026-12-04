@@ -1308,7 +1308,7 @@ async function loadSheets() {
   if (CONFIG.productosCsv) jobs.push(fetch(CONFIG.productosCsv).then(r => r.text()).then(t => {
     const list = parseCsv(t).filter(r => r.id && r.nombre && (r.activo || r.visible || 'si').toLowerCase() !== 'no').map(r => ({
       id: r.id, name: r.nombre, cat: r.categoria, price: num(r.precio) || 0, offer: num(r.precio_oferta),
-      stock: num(r.cantidad), opts: r.opciones ? r.opciones.split(',').map(s => s.trim()).filter(Boolean) : [], optLabel: (r.opciones_titulo || '').trim() || 'Color', sizes: r.tallas ? r.tallas.split(',').map(s => s.trim()).filter(Boolean) : [],
+      stock: num(r.cantidad), opts: (r.opciones || r.color || r.colores || r.diseno || '').split(',').map(s => s.trim()).filter(Boolean).map(s => s.toLowerCase() === 'cafe' ? 'Café' : s.charAt(0).toUpperCase() + s.slice(1)), optLabel: (r.opciones_titulo || '').trim() || 'Color', sizes: r.tallas ? r.tallas.split(',').map(s => s.trim()).filter(Boolean) : [],
       img: (r.foto || '').split(',')[0].trim(), imgs: (r.foto || '').split(',').map(f => f.trim()).filter(Boolean), desc: r.descripcion || '', nuevo: num(r.nuevo) || 999, temporada: (r.temporada || '').toLowerCase() === 'si'
     }));
     if (list.length) { PRODUCTS = list; cart = cart.filter(l => byId(l.id)); saveCart(); }
