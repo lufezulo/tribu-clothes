@@ -471,7 +471,7 @@ let CATEGORIES = [
 // Productos. "nuevo": orden en "Lo nuevo" (1 = más reciente). "temporada": aparece en Temporada navideña.
 // "tallas": deja [] si no aplica. Para agregar un producto, copia una línea y cambia los datos.
 let PRODUCTS = [
-  { id: 'chamarra-ameli', name: 'Chamarra Amelí', price: 150000, cat: 'chaquetas', sizes: ['Única'], img: 'img/chamarra-ameli-1.jpg', imgs: ['img/chamarra-ameli-1.jpg', 'img/chamarra-ameli-2.jpg', 'img/chamarra-ameli-3.jpg', 'img/chamarra-ameli-4.jpg', 'img/chamarra-ameli-5.jpg'], desc: 'Chaqueta bomber, talla única.', nuevo: 20, temporada: true },
+  { id: 'chamarra-ameli', name: 'Chamarra Amelí', price: 150000, cat: 'chaquetas', sizes: ['Única'], img: 'img/chamarra-ameli-1.jpg', imgs: ['img/chamarra-ameli-1.jpg', 'img/chamarra-ameli-2.jpg', 'img/chamarra-ameli-3.jpg', 'img/chamarra-ameli-4.jpg', 'img/chamarra-ameli-5.jpg'], desc: 'Chaqueta bomber, talla única.', nuevo: 20, temporada: true, opts: ['Negro', 'Café'], optImgs: { negro: [2, 3, 4], cafe: [1] } },
   { id: 'parka-corta-pano', name: 'Parka corta Paño', price: 120000, cat: 'chaquetas', sizes: [], img: 'img/parka-corta-pano-1.jpg', imgs: ['img/parka-corta-pano-1.jpg', 'img/parka-corta-pano-2.jpg', 'img/parka-corta-pano-3.jpg', 'img/parka-corta-pano-4.jpg'], desc: 'Parka elaborada en paño, con forro.', nuevo: 19, temporada: true },
   { id: 'parka-corta-denim', name: 'Parka corta denim', price: 160000, cat: 'chaquetas', sizes: [], img: 'hf_20261127_181603_99008ae7-01bf-4625-8f6f-bfc1a383b654.png', desc: 'Chaqueta en denim con capota.', nuevo: 18 },
   { id: 'blusa-mina', name: 'Blusa Mina', price: 70000, cat: 'blusas', sizes: [], img: 'hf_20261127_181639_03455fc0-a6e8-4ad6-818b-3d416e6cd1be.png', desc: 'Blusa en material crepe.', nuevo: 17 },
@@ -522,6 +522,21 @@ const COLORES = {
 };
 const colorOf = name => COLORES[norm(name).trim()];
 const dotHtml = name => { const c = colorOf(name); return c ? `<i class="dot" style="background:${c}" aria-hidden="true"></i>` : ''; };
+// Fotos de cada opción: columna fotos_color ("Negro: 2,3,4 | Café: 1") o fotos con la opción en el nombre/#etiqueta.
+function optPhotos(p, opt) {
+  if (!opt) return [];
+  const key = norm(opt).trim(), g = gallery(p), out = [];
+  const map = p.optImgs || {};
+  if (map[key]) map[key].forEach(n => { if (g[n - 1] && !out.includes(n - 1)) out.push(n - 1); });
+  g.forEach((f, i) => {
+    const tag = norm(decodeURIComponent((f.split('#')[1] || ''))).trim();
+    const name = norm(f.split('#')[0].split('/').pop());
+    if ((tag && tag === key) || (!tag && name.replace(/[^a-z]/g, ' ').split(' ').includes(key.replace(/\s+/g, '')))) { if (!out.includes(i)) out.push(i); }
+  });
+  return out;
+}
+const imgFor = (p, opt) => { const o = optPhotos(p, opt); return o.length ? gallery(p)[o[0]] : p.img; };
+const parseOptImgs = t => { const m = {}; String(t || '').split(/[|;\n]/).forEach(part => { const [k, v] = part.split(':'); if (k && v) m[norm(k).trim()] = v.split(',').map(n => parseInt(n, 10)).filter(n => n > 0); }); return m; };
 const optText = l => [l.size ? 'Talla ' + l.size : '', l.opt ? (l.optLabel || 'Color') + ' ' + l.opt : ''].filter(Boolean).join(', ');
 const waLink = text => 'https://wa.me/' + CONFIG.whatsapp + (text ? '?text=' + encodeURIComponent(text) : '');
 
@@ -857,8 +872,8 @@ function pageProduct(id) {
   <div class="wrap">
     <div class="product">
       <div class="product__media">
-        <div class="product__img"><img id="mainImg" src="${img(gallery(p)[0])}" alt="${esc(p.name)}"></div>
-        ${gallery(p).length > 1 ? `<div class="thumbs" role="list">${gallery(p).map((f, i) => `<button type="button" class="thumb" role="listitem" data-src="${img(f)}" aria-label="Ver foto ${i + 1} de ${gallery(p).length}" ${i === 0 ? 'aria-current="true"' : ''}><img src="${img(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
+        <div class="product__img"><img id="mainImg" src="${img(imgFor(p, (p.opts || [])[0]))}" alt="${esc(p.name)}"></div>
+        ${gallery(p).length > 1 ? `<div class="thumbs" role="list">${gallery(p).map((f, i) => `<button type="button" class="thumb" role="listitem" data-i="${i}" data-src="${img(f)}" aria-label="Ver foto ${i + 1} de ${gallery(p).length}" ${i === 0 ? 'aria-current="true"' : ''}><img src="${img(f)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
       </div>
       <div class="product__info">
         <p class="crumbs" style="margin:0"><a href="#/">Inicio</a> › <a href="#/catalogo/${p.cat}">${cat ? cat.name : 'Catálogo'}</a></p>
@@ -1094,7 +1109,19 @@ function render() {
 }
 
 function bindPage(param) {
-  document.querySelectorAll('input[name="opt"]').forEach(r => r.onchange = () => { $('#optName').textContent = r.value; });
+  const showOpt = (pid, opt) => {
+    const pr = byId(pid); if (!pr) return;
+    const idx = optPhotos(pr, opt); if (!idx.length) return;
+    const g = gallery(pr), box = document.querySelector('.thumbs');
+    $('#mainImg').src = img(g[idx[0]]);
+    $('#mainImg').alt = pr.name + ' en ' + opt;
+    if (box) {
+      const btns = [...box.querySelectorAll('.thumb')];
+      btns.sort((a, b) => (idx.includes(+b.dataset.i) ? 1 : 0) - (idx.includes(+a.dataset.i) ? 1 : 0) || (idx.indexOf(+a.dataset.i) - idx.indexOf(+b.dataset.i)) || (+a.dataset.i - +b.dataset.i));
+      btns.forEach(b => { box.appendChild(b); b.toggleAttribute('aria-current', +b.dataset.i === idx[0]); if (+b.dataset.i === idx[0]) b.setAttribute('aria-current', 'true'); });
+    }
+  };
+  document.querySelectorAll('input[name="opt"]').forEach(r => r.onchange = () => { $('#optName').textContent = r.value; const a = $('#addBtn'); if (a) showOpt(a.dataset.id, r.value); });
   const sf = $('#searchForm');
   if (sf) {
     const si = $('#searchInput');
@@ -1147,7 +1174,7 @@ function renderCart() {
     const p = byId(l.id);
     return `
     <div class="line">
-      <div class="line__img"><img src="${img(p.img)}" alt=""></div>
+      <div class="line__img"><img src="${img(imgFor(p, l.opt))}" alt=""></div>
       <div>
         <div class="line__title">${esc(p.name)}</div>
         ${optText(l) ? `<div class="line__meta">${esc(optText(l))}</div>` : ''}
@@ -1308,7 +1335,7 @@ async function loadSheets() {
   if (CONFIG.productosCsv) jobs.push(fetch(CONFIG.productosCsv).then(r => r.text()).then(t => {
     const list = parseCsv(t).filter(r => r.id && r.nombre && (r.activo || r.visible || 'si').toLowerCase() !== 'no').map(r => ({
       id: r.id, name: r.nombre, cat: r.categoria, price: num(r.precio) || 0, offer: num(r.precio_oferta),
-      stock: num(r.cantidad), opts: (r.opciones || r.color || r.colores || r.diseno || '').split(',').map(s => s.trim()).filter(Boolean).map(s => s.toLowerCase() === 'cafe' ? 'Café' : s.charAt(0).toUpperCase() + s.slice(1)), optLabel: (r.opciones_titulo || '').trim() || 'Color', sizes: r.tallas ? r.tallas.split(',').map(s => s.trim()).filter(Boolean) : [],
+      stock: num(r.cantidad), opts: (r.opciones || r.color || r.colores || r.diseno || '').split(',').map(s => s.trim()).filter(Boolean).map(s => s.toLowerCase() === 'cafe' ? 'Café' : s.charAt(0).toUpperCase() + s.slice(1)), optLabel: (r.opciones_titulo || '').trim() || 'Color', optImgs: parseOptImgs(r.fotos_color || r.fotos_opcion), sizes: r.tallas ? r.tallas.split(',').map(s => s.trim()).filter(Boolean) : [],
       img: (r.foto || '').split(',')[0].trim(), imgs: (r.foto || '').split(',').map(f => f.trim()).filter(Boolean), desc: r.descripcion || '', nuevo: num(r.nuevo) || 999, temporada: (r.temporada || '').toLowerCase() === 'si'
     }));
     if (list.length) { PRODUCTS = list; cart = cart.filter(l => byId(l.id)); saveCart(); }
